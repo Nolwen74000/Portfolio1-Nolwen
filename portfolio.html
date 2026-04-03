@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nolwen Goufan — Portfolio 2025</title>
+<style>
+/* ============================================================
+   GUIDE POUR MODIFIER LES TEXTES :
+   Utilise Ctrl+F pour chercher le texte à changer.
+   Chaque section est marquée avec des commentaires clairs.
+   ============================================================
+   GUIDE POUR LES IMAGES :
+   1. Crée un dossier "images" à côté de ce fichier HTML
+   2. Mets tes photos dedans avec ces noms exacts :
+      - portrait.jpg         → ta photo slide 1
+      - dal-facade.jpg       → façade DAL slide 4
+      - june-video.jpg       → miniature vidéo June
+      - june-resultat.jpg    → résultat June
+      - buzzano-1.jpg        → photo Buzzano 1
+      - buzzano-2.jpg        → photo Buzzano 2
+      - buzzano-3.jpg        → photo Buzzano 3
+      - buzzano-4.jpg        → photo Buzzano 4
+      - buzzano-5.jpg        → photo Buzzano 5
+      - carte-recto.jpg      → recto carte de visite
+      - carte-verso.jpg      → verso carte de visite
+      - carte-contexte.jpg   → vue contextuelle carte
+      - post-alish.jpg       → post Instagram ALISH
+      - post-sano.jpg        → post Instagram SANO
+      - post-solis.jpg       → post Instagram SOLIS
+      - post-aere.jpg        → post Instagram AERE
+      - post-arietta.jpg     → post Instagram ARIETTA
+      - post-birba.jpg       → post Instagram BIRBA
+      - post-mor.jpg         → post Instagram MOR
+      - post-ebony.jpg       → post Instagram EBONY
+      - post-rossini.jpg     → post Instagram ROSSINI
+      - post-box.jpg         → post Instagram BOX
+      - post-box-sb.jpg      → post Instagram BOX SB
+      - story-1.jpg à story-8.jpg → tes 8 stories
+   ============================================================ */
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:#000;
+  font-family:'Helvetica Neue', Arial, sans-serif;
+  color:#fff;
+  overflow:hidden;
+  width:100vw;
+  height:100vh;
+}
+
+/* ── SLIDES ── */
+.slide {
+  position:absolute;
+  inset:0;
+  background:#060606;
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+}
+.slide.active { display:flex; }
+/* Scroll autorisé uniquement sur la colonne droite de vshot */
+#slide-vshot { overflow:hidden; }
+#slide-vshot::-webkit-scrollbar { display:none; }
+
+/* ── FOND GRILLE ── */
+.grid-bg {
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);
+  background-size:28px 28px;
+  animation:gridFade 6s ease-in-out infinite;
+}
+.scanline {
+  position:absolute;left:0;right:0;height:2px;
+  background:rgba(255,255,255,0.02);
+  pointer-events:none;z-index:1;
+  animation:scanlineMove 12s linear infinite;
+}
+
+/* ── TOPBAR → barre de navigation avec points en HAUT ── */
+.topbar {
+  position:relative;z-index:10;
+  display:flex;justify-content:center;align-items:center;
+  padding:16px 52px;
+  border-bottom:.5px solid rgba(255,255,255,0.07);
+  flex-shrink:0;
+}
+/* Cacher les anciens éléments topbar, remplacés par la nav */
+.topbar-logo { display:none; }
+.topbar-status { display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.25);text-transform:uppercase; }
+.status-dot { width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.7);animation:statusBlink 2s ease-in-out infinite; }
+.topbar-num { display:none; }
+/* La nav bb-nav est maintenant dans la topbar */
+.topbar .bb-nav { display:flex;gap:14px;align-items:flex-end; }
+
+/* ── BOTTOMBAR → infos logo/statut/numéro en BAS ── */
+.bottombar {
+  position:relative;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 52px;
+  border-top:.5px solid rgba(255,255,255,.06);
+  flex-shrink:0;
+}
+.bb-left,.bb-right { font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.25);text-transform:uppercase; }
+/* Cacher les anciens points du bas */
+.bottombar .bb-nav { display:none; }
+
+/* Points de nav agrandis */
+.bb-nav { display:flex;gap:14px;align-items:flex-end; }
+.bb-dot-wrap { display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;position:relative; }
+.bb-dot { width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2);cursor:pointer;transition:all .3s; }
+.bb-dot.active { background:rgba(255,255,255,.9);width:24px;border-radius:4px; }
+.bb-dot-wrap:hover .bb-dot { background:rgba(255,255,255,.6); }
+.bb-dot-label { font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,0);transition:color .3s;white-space:nowrap; }
+.bb-dot-wrap:hover .bb-dot-label { color:rgba(255,255,255,.55); }
+.bb-dot-wrap.active-wrap .bb-dot-label { color:rgba(255,255,255,.45); }
+
+/* ── LUCIOLES ── */
+.luciole { position:absolute;border-radius:50%;pointer-events:none;z-index:2;background:#fff; }
+.l1{width:5px;height:5px;top:12%;left:3%;animation:luciole1 7s ease-in-out infinite,lucioleGlow 2.5s ease-in-out infinite;}
+.l2{width:4px;height:4px;top:8%;left:14%;animation:luciole2 9s ease-in-out infinite 1s,lucioleGlow 2s ease-in-out infinite .5s;}
+.l3{width:6px;height:6px;top:5%;right:5%;animation:luciole3 6s ease-in-out infinite 2s,lucioleGlow 3s ease-in-out infinite 1s;}
+.l4{width:4px;height:4px;top:78%;left:4%;animation:luciole1 8s ease-in-out infinite 3s,lucioleGlow 2.2s ease-in-out infinite 1.5s;}
+.l5{width:5px;height:5px;top:82%;right:4%;animation:luciole2 7.5s ease-in-out infinite 1.5s,lucioleGlow 2.8s ease-in-out infinite .8s;}
+.l6{width:4px;height:4px;top:45%;left:47%;animation:luciole3 9s ease-in-out infinite 4s,lucioleGlow 2.3s ease-in-out infinite 2s;}
+.l7{width:3px;height:3px;top:25%;left:8%;animation:luciole1 8.5s ease-in-out infinite 2s,lucioleGlow 2.6s ease-in-out infinite .3s;}
+.l8{width:4px;height:4px;top:60%;right:8%;animation:luciole2 7s ease-in-out infinite 0.5s,lucioleGlow 2.4s ease-in-out infinite 1s;}
+.l9{width:3px;height:3px;top:35%;left:20%;animation:luciole3 9.5s ease-in-out infinite 3s,lucioleGlow 2.7s ease-in-out infinite 1.8s;}
+.l10{width:5px;height:5px;top:70%;left:35%;animation:luciole1 6.5s ease-in-out infinite 4.5s,lucioleGlow 3s ease-in-out infinite 0.8s;}
+
+/* ── NAVIGATION ── */
+.nav-btn {
+  position:fixed;top:50%;z-index:100;
+  background:rgba(255,255,255,.06);border:.5px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.6);width:56px;height:56px;
+  border-radius:50%;cursor:pointer;font-size:22px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;transform:translateY(-50%);
+}
+.nav-btn:hover { background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.6); }
+#btn-prev { left:16px; }
+#btn-next { right:16px; }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes gridFade{0%,100%{opacity:.018}50%{opacity:.045}}
+@keyframes scanlineMove{0%{top:0%}100%{top:100%}}
+@keyframes textPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes statusBlink{0%,49%{opacity:.15}50%,100%{opacity:.8}}
+@keyframes luciole1{0%,100%{transform:translate(0,0);opacity:.7}25%{transform:translate(14px,-20px);opacity:1}60%{transform:translate(-8px,-35px);opacity:.6}}
+@keyframes luciole2{0%,100%{transform:translate(0,0);opacity:.5}35%{transform:translate(-18px,-25px);opacity:.95}70%{transform:translate(12px,-42px);opacity:.55}}
+@keyframes luciole3{0%,100%{transform:translate(0,0);opacity:.45}20%{transform:translate(24px,-15px);opacity:.9}65%{transform:translate(-12px,-32px);opacity:.5}}
+@keyframes lucioleGlow{0%,100%{box-shadow:0 0 3px 2px rgba(255,255,255,.6),0 0 8px 3px rgba(255,255,255,.3)}50%{box-shadow:0 0 6px 3px rgba(255,255,255,.95),0 0 18px 6px rgba(255,255,255,.55)}}
+@keyframes fadeInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lineGrowH{from{width:0;opacity:0}to{width:100%;opacity:1}}
+@keyframes lineGrowV{from{height:0;opacity:0}to{height:100%;opacity:1}}
+@keyframes blockFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glitchA{0%,78%,100%{transform:translate(0);filter:none;clip-path:none}79%{transform:translate(-5px,0);filter:brightness(2);clip-path:inset(10% 0 70% 0)}80%{transform:translate(5px,0);filter:brightness(.4);clip-path:inset(65% 0 8% 0)}81%{transform:translate(0);filter:none;clip-path:none}83%{transform:translate(0);filter:none;clip-path:none}}
+@keyframes glitchColorA{0%,78%,100%{text-shadow:none}79%{text-shadow:-5px 0 rgba(255,20,70,.95),5px 0 rgba(0,230,255,.95)}81%{text-shadow:none}82%{text-shadow:-3px 0 rgba(255,20,70,.8),3px 0 rgba(0,230,255,.8)}83%{text-shadow:none}}
+@keyframes starCore{0%,100%{box-shadow:0 0 8px 4px #fff,0 0 25px 10px rgba(255,255,255,.8),0 0 60px 20px rgba(255,255,255,.5),0 0 120px 40px rgba(255,255,255,.25)}50%{box-shadow:0 0 14px 7px #fff,0 0 45px 18px rgba(255,255,255,.9),0 0 100px 35px rgba(255,255,255,.6),0 0 200px 70px rgba(255,255,255,.3)}}
+@keyframes starRay{0%,100%{opacity:.35;transform:scaleX(1)}50%{opacity:.9;transform:scaleX(1.5)}}
+@keyframes starRayV{0%,100%{opacity:.35;transform:scaleY(1)}50%{opacity:.9;transform:scaleY(1.5)}}
+@keyframes dotPulse{0%,100%{opacity:.4;transform:scale(1)}50%{opacity:1;transform:scale(1.4)}}
+@keyframes bulletReveal{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+@keyframes cornerPulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+@keyframes cardFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.005)}}
+@keyframes cardReveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scanBeam{0%{top:2%;opacity:0}4%{opacity:1}96%{opacity:1}100%{top:98%;opacity:0}}
+@keyframes waveExpand{0%{transform:scale(.1);opacity:.8}100%{transform:scale(3.5);opacity:0}}
+@keyframes waveExpand2{0%{transform:scale(.1);opacity:.6}100%{transform:scale(4);opacity:0}}
+@keyframes waveExpand3{0%{transform:scale(.1);opacity:.4}100%{transform:scale(5);opacity:0}}
+@keyframes waveFlow{0%{transform:translateX(-100%);opacity:0}5%{opacity:1}95%{opacity:.6}100%{transform:translateX(200%);opacity:0}}
+@keyframes waveFlow2{0%{transform:translateX(200%);opacity:0}5%{opacity:.8}95%{opacity:.4}100%{transform:translateX(-100%);opacity:0}}
+@keyframes wordFly{0%{opacity:0;transform:translateY(0)}8%{opacity:.5}85%{opacity:.25;transform:translateY(-100px)}100%{opacity:0;transform:translateY(-120px)}}
+@keyframes orbitSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes orbitSpinR{0%{transform:rotate(0deg)}100%{transform:rotate(-360deg)}}
+@keyframes ringPulse{0%,100%{opacity:.07}50%{opacity:.18}}
+@keyframes dotOrbit{0%{transform:rotate(0deg) translateX(130px) rotate(0deg)}100%{transform:rotate(360deg) translateX(130px) rotate(-360deg)}}
+@keyframes dotOrbit2{0%{transform:rotate(180deg) translateX(98px) rotate(-180deg)}100%{transform:rotate(540deg) translateX(98px) rotate(-540deg)}}
+@keyframes dotOrbit3{0%{transform:rotate(90deg) translateX(68px) rotate(-90deg)}100%{transform:rotate(450deg) translateX(68px) rotate(-450deg)}}
+@keyframes dotGlow{0%,100%{box-shadow:0 0 5px 2px rgba(255,255,255,.8),0 0 15px 5px rgba(255,255,255,.4)}50%{box-shadow:0 0 10px 4px #fff,0 0 30px 10px rgba(255,255,255,.6)}}
+@keyframes aurora1{0%,100%{transform:rotate(-8deg) translateX(0);opacity:.12}50%{transform:rotate(5deg) translateX(-20px);opacity:.2}}
+@keyframes aurora2{0%,100%{transform:rotate(6deg) translateX(0);opacity:.09}50%{transform:rotate(-4deg) translateX(20px);opacity:.16}}
+@keyframes arcDraw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes numPulse{0%,100%{opacity:.5;text-shadow:none}50%{opacity:1;text-shadow:0 0 20px rgba(255,255,255,.4)}}
+@keyframes stepFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes playPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.8}50%{transform:translate(-50%,-50%) scale(1.15);opacity:1}}
+@keyframes haloRotate{0%{transform:translate(50%,-50%) rotate(0deg)}100%{transform:translate(50%,-50%) rotate(360deg)}}
+@keyframes haloFade{0%,100%{opacity:.06}50%{opacity:.18}}
+@keyframes lineConverge{0%{opacity:0;transform:scaleX(0);transform-origin:right}30%{opacity:1}100%{opacity:.4;transform:scaleX(1);transform-origin:right}}
+@keyframes ondeGlowCore{0%,100%{opacity:.3;background:radial-gradient(ellipse,rgba(255,255,255,.35) 0%,rgba(255,255,255,.15) 30%,rgba(255,255,255,.04) 60%,transparent 100%)}50%{opacity:1;background:radial-gradient(ellipse,rgba(255,255,255,.7) 0%,rgba(255,255,255,.3) 25%,rgba(255,255,255,.08) 55%,transparent 100%)}}
+@keyframes ondeRing1{0%{transform:translate(-50%,-50%) scale(.3);opacity:.7}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+@keyframes ondeRing2{0%{transform:translate(-50%,-50%) scale(.3);opacity:.5}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0}}
+@keyframes ondeRing3{0%{transform:translate(-50%,-50%) scale(.3);opacity:.3}100%{transform:translate(-50%,-50%) scale(3.5);opacity:0}}
+
+/* ── ÉTOILE (utilisée sur plusieurs slides) ── */
+.star-core { width:10px;height:10px;border-radius:50%;background:#fff;animation:starCore 3s ease-in-out infinite;position:relative; }
+.star-ray-h{position:absolute;top:50%;left:50%;width:70px;height:1.5px;background:linear-gradient(to right,rgba(255,255,255,.95),transparent);transform:translateY(-50%);transform-origin:left center;animation:starRay 3s ease-in-out infinite;}
+.star-ray-h2{position:absolute;top:50%;right:50%;width:70px;height:1.5px;background:linear-gradient(to left,rgba(255,255,255,.95),transparent);transform:translateY(-50%);animation:starRay 3s ease-in-out infinite .3s;}
+.star-ray-v{position:absolute;left:50%;top:50%;width:1.5px;height:70px;background:linear-gradient(to bottom,rgba(255,255,255,.95),transparent);transform:translateX(-50%);animation:starRayV 3s ease-in-out infinite .15s;}
+.star-ray-v2{position:absolute;left:50%;bottom:50%;width:1.5px;height:70px;background:linear-gradient(to top,rgba(255,255,255,.95),transparent);transform:translateX(-50%);animation:starRayV 3s ease-in-out infinite .45s;}
+
+/* ── HOVER FLOAT sur toutes les cards ── */
+.photo-card {
+  position:relative;
+  border:.5px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.025);
+  overflow:hidden;cursor:pointer;
+  transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s,border-color .3s;
+}
+.photo-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 25px rgba(255,255,255,.07);border-color:rgba(255,255,255,.28);z-index:10;}
+.photo-card:hover .card-shimmer{animation:shimmer .9s ease-in-out;}
+.photo-card:hover .c-tl{border-color:rgba(255,255,255,.55)!important;}
+.photo-card:hover .c-br{border-color:rgba(255,255,255,.55)!important;}
+.card-shimmer{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);left:-100%;pointer-events:none;}
+.c-tl{position:absolute;top:6px;left:6px;width:12px;height:12px;border-top:.5px solid rgba(255,255,255,0);border-left:.5px solid rgba(255,255,255,0);transition:border-color .3s;}
+.c-br{position:absolute;bottom:6px;right:6px;width:12px;height:12px;border-bottom:.5px solid rgba(255,255,255,0);border-right:.5px solid rgba(255,255,255,0);transition:border-color .3s;}
+
+/* ── IMAGE à l'intérieur des cards ── */
+.photo-card img {
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+  display:block;
+}
+
+/* ============================================================
+   ██████████ SLIDE 0 : INTRO ██████████
+   ============================================================ */
+#slide-intro .phase { display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column; }
+#slide-intro .phase.active { display:flex; }
+#slide-intro { background:#060606; }
+
+/* Phase activation */
+.sys-line{font-size:10px;letter-spacing:.38em;text-transform:uppercase;margin-bottom:14px;opacity:0;animation:fadeInUp .5s forwards,glitchA 9s ease-in-out infinite,glitchColorA 9s ease-in-out infinite;}
+.sys-line:nth-child(1){color:rgba(255,255,255,.28);animation-delay:.3s,4s,4s}
+.sys-line:nth-child(2){color:rgba(255,255,255,.45);animation-delay:1.1s,6s,6s}
+.sys-line:nth-child(3){color:rgba(255,255,255,.6);animation-delay:2s,8s,8s}
+.divider-intro{width:40px;height:.5px;background:rgba(255,255,255,.15);margin:24px auto;}
+.activation-title{font-size:11px;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:22px;opacity:0;animation:fadeInUp .6s forwards 2.9s,glitchA 11s ease-in-out infinite 5s,glitchColorA 11s ease-in-out infinite 5s;}
+.secret-code{font-size:28px;font-weight:200;letter-spacing:.55em;color:rgba(255,255,255,.95);margin-bottom:6px;opacity:0;animation:fadeInUp .8s forwards 3.7s,glitchA 8s ease-in-out infinite 5s,glitchColorA 8s ease-in-out infinite 5s;}
+.cursor-blink{display:inline-block;width:2px;height:26px;background:rgba(255,255,255,.9);vertical-align:middle;margin-left:6px;animation:statusBlink 1s infinite 3.7s;}
+.launch-btn{margin-top:44px;opacity:0;animation:fadeInUp .6s forwards 4.9s;background:none;border:.5px solid rgba(255,255,255,.28);color:rgba(255,255,255,.65);font-size:10px;letter-spacing:.38em;text-transform:uppercase;padding:14px 38px;cursor:pointer;transition:all .3s;font-family:'Helvetica Neue',Arial,sans-serif;}
+.launch-btn:hover{border-color:rgba(255,255,255,.75);color:#fff;}
+
+/* Phase activation - scan pleine page une seule fois */
+@keyframes activationScanOnce{0%{top:-5%;opacity:0}3%{opacity:1}97%{opacity:1}100%{top:105%;opacity:0}}
+.activation-frame{position:fixed;inset:0;z-index:5;pointer-events:none;}
+.act-corner{position:absolute;width:28px;height:28px;}
+.act-tl{top:40px;left:40px;border-top:1.5px solid rgba(255,255,255,.5);border-left:1.5px solid rgba(255,255,255,.5);animation:cornerPulse 2.5s ease-in-out infinite;}
+.act-tr{top:40px;right:40px;border-top:1.5px solid rgba(255,255,255,.5);border-right:1.5px solid rgba(255,255,255,.5);animation:cornerPulse 2.5s ease-in-out infinite .6s;}
+.act-bl{bottom:40px;left:40px;border-bottom:1.5px solid rgba(255,255,255,.5);border-left:1.5px solid rgba(255,255,255,.5);animation:cornerPulse 2.5s ease-in-out infinite 1.2s;}
+.act-br{bottom:40px;right:40px;border-bottom:1.5px solid rgba(255,255,255,.5);border-right:1.5px solid rgba(255,255,255,.5);animation:cornerPulse 2.5s ease-in-out infinite 1.8s;}
+.act-scan{position:fixed;left:0;right:0;pointer-events:none;z-index:10;animation:activationScanOnce 8s ease-in-out 1 forwards;animation-delay:0.5s;top:-5%;}
+.act-scan-halo-t{height:80px;background:linear-gradient(to top,rgba(255,255,255,.08),transparent);}
+.act-scan-line{height:3px;background:linear-gradient(to right,transparent,rgba(255,255,255,.4) 15%,rgba(255,255,255,1) 40%,white 50%,rgba(255,255,255,1) 60%,rgba(255,255,255,.4) 85%,transparent);box-shadow:0 0 4px rgba(255,255,255,1),0 0 14px rgba(255,255,255,.95),0 0 35px rgba(255,255,255,.7),0 0 80px rgba(255,255,255,.4),0 0 140px rgba(255,255,255,.2);}
+.act-scan-halo-b{height:80px;background:linear-gradient(to bottom,rgba(255,255,255,.08),transparent);}
+.act-content{display:none;}
+.activation-frame{position:fixed;inset:0;z-index:4;pointer-events:none;}#phase-scanner{flex-direction:column;}
+.scanner-label{font-size:13px;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:24px;animation:textPulse 3s ease-in-out infinite;}
+.scanner-zone{position:relative;width:580px;height:520px;}
+.big-beam{position:absolute;left:0;right:0;z-index:20;pointer-events:none;animation:scanBeam 10s ease-in-out infinite;}
+.big-beam-top{height:48px;background:linear-gradient(to top,rgba(255,255,255,.12),transparent);}
+.big-beam-core{height:5px;background:#fff;box-shadow:0 0 3px 1px #fff,0 0 10px 3px rgba(255,255,255,.95),0 0 25px 8px rgba(255,255,255,.75),0 0 60px 15px rgba(255,255,255,.45),0 0 120px 25px rgba(255,255,255,.2);}
+.big-beam-bot{height:48px;background:linear-gradient(to bottom,rgba(255,255,255,.12),transparent);}
+.face-wrap{position:absolute;top:0;left:40px;right:40px;bottom:0;z-index:10;}
+.face-corner{position:absolute;width:18px;height:18px;animation:cornerPulse 2s ease-in-out infinite;}
+.fc-tl{top:0;left:0;border-top:1.5px solid rgba(255,255,255,.85);border-left:1.5px solid rgba(255,255,255,.85);}
+.fc-tr{top:0;right:0;border-top:1.5px solid rgba(255,255,255,.85);border-right:1.5px solid rgba(255,255,255,.85);animation-delay:.5s}
+.fc-bl{bottom:0;left:0;border-bottom:1.5px solid rgba(255,255,255,.85);border-left:1.5px solid rgba(255,255,255,.85);animation-delay:1s}
+.fc-br{bottom:0;right:0;border-bottom:1.5px solid rgba(255,255,255,.85);border-right:1.5px solid rgba(255,255,255,.85);animation-delay:1.5s}
+.floor-glow{position:absolute;bottom:-6px;left:-20px;right:-20px;height:10px;background:radial-gradient(ellipse,rgba(255,255,255,.5) 0%,transparent 65%);filter:blur(4px);animation:textPulse 3s ease-in-out infinite;}
+.prog-area{margin-top:32px;text-align:center;width:400px;}
+.prog-label{font-size:8px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px;}
+.prog-track{width:100%;height:1.5px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;margin-bottom:12px;}
+.prog-fill{position:absolute;top:0;left:0;height:100%;background:linear-gradient(to right,rgba(255,255,255,.15),#fff);box-shadow:0 0 10px rgba(255,255,255,.6);width:0;}
+.prog-pct{font-size:22px;font-weight:200;color:rgba(255,255,255,.7);letter-spacing:.12em;}
+
+/* Phase success */
+#phase-success{text-align:center;flex-direction:column;}
+.success-rings{position:relative;width:90px;height:90px;margin:0 auto 36px;}
+.ring{position:absolute;border-radius:50%;border:.5px solid;opacity:0;}
+.ring1{inset:0;border-color:rgba(255,255,255,.65);animation:fadeInUp .6s forwards .0s}
+.ring2{inset:-12px;border-color:rgba(255,255,255,.25);animation:fadeInUp .6s forwards .18s}
+.ring3{inset:-26px;border-color:rgba(255,255,255,.1);animation:fadeInUp .6s forwards .36s}
+.check-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.check{width:22px;height:22px;border-right:1.5px solid rgba(255,255,255,.9);border-bottom:1.5px solid rgba(255,255,255,.9);transform:rotate(45deg) translate(-3px,-3px);}
+.success-title{font-size:12px;letter-spacing:.55em;text-transform:uppercase;color:rgba(255,255,255,.88);margin-bottom:14px;opacity:0;animation:fadeInUp .5s forwards .2s,glitchA 12s ease-in-out infinite 2s,glitchColorA 12s ease-in-out infinite 2s;}
+.success-sub{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:36px;opacity:0;animation:fadeInUp .5s forwards .6s;}
+.access-line{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.22);opacity:0;animation:fadeInUp .5s forwards 1s,textPulse 2.5s ease-in-out infinite 1.5s;animation-fill-mode:forwards;}
+
+/* ============================================================
+   ██████████ SLIDE 1 : IDENTITÉ ██████████
+   ============================================================ */
+.slide-main { position:relative;z-index:3;flex:1;display:flex;overflow:hidden; }
+
+/* Layout 2 colonnes générique */
+.col-left-txt { padding:48px 44px 48px 52px;display:flex;flex-direction:column;justify-content:center;border-right:.5px solid rgba(255,255,255,.06);flex:1; }
+.col-right-media { position:relative;display:flex;align-items:center;justify-content:center;padding:40px;flex:1; }
+
+.identity-tag{font-size:9px;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:28px;opacity:0;animation:fadeInLeft .5s forwards .2s;}
+.name-first{display:block;font-size:52px;font-weight:200;color:rgba(255,255,255,.12);letter-spacing:.02em;line-height:1;margin-bottom:4px;opacity:0;animation:fadeInLeft .7s forwards .5s;}
+.name-last{display:block;font-size:52px;font-weight:200;color:rgba(255,255,255,.92);letter-spacing:.02em;line-height:1;opacity:0;animation:fadeInLeft .7s forwards .9s,glitchA 9s ease-in-out infinite 4s,glitchColorA 9s ease-in-out infinite 4s;}
+.divider-line{width:0;height:.5px;background:rgba(255,255,255,.15);margin:28px 0;animation:lineGrowH 1s forwards 1.4s;}
+.role-line{font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:10px;opacity:0;animation:fadeInLeft .5s forwards 1.6s;}
+.school-line{font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.18);opacity:0;animation:fadeInLeft .5s forwards 1.9s;}
+.desc-txt{font-size:16px;line-height:2;color:rgba(255,255,255,.38);max-width:340px;margin-top:32px;opacity:0;animation:fadeInLeft .6s forwards 2.2s;}
+.data-tags{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;opacity:0;animation:fadeInLeft .6s forwards 2.6s;}
+.data-tag{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.2);padding:8px 16px;border:.5px solid rgba(255,255,255,.08);}
+
+/* Photo frame slide 1 */
+.photo-frame-id{position:relative;width:340px;height:440px;opacity:0;animation:fadeInUp .8s forwards .4s;}
+.photo-frame-id img{width:100%;height:100%;object-fit:cover;display:block;}
+.pf-corner{position:absolute;width:28px;height:28px;animation:cornerPulse 2.5s ease-in-out infinite;}
+.pfc-tl{top:0;left:0;border-top:1.5px solid rgba(255,255,255,.85);border-left:1.5px solid rgba(255,255,255,.85);}
+.pfc-tr{top:0;right:0;border-top:1.5px solid rgba(255,255,255,.85);border-right:1.5px solid rgba(255,255,255,.85);animation-delay:.6s}
+.pfc-bl{bottom:0;left:0;border-bottom:1.5px solid rgba(255,255,255,.85);border-left:1.5px solid rgba(255,255,255,.85);animation-delay:1.2s}
+.pfc-br{bottom:0;right:0;border-bottom:1.5px solid rgba(255,255,255,.85);border-right:1.5px solid rgba(255,255,255,.85);animation-delay:1.8s}
+.img-v-line{position:absolute;top:0;bottom:0;left:50%;width:.5px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.1),transparent);animation:textPulse 5s ease-in-out infinite;}
+.photo-floor-id{position:absolute;bottom:-4px;left:5%;right:5%;height:12px;background:radial-gradient(ellipse,rgba(255,255,255,.5) 0%,transparent 70%);filter:blur(5px);animation:textPulse 3.5s ease-in-out infinite;}
+/* Beam sur cadre photo - visible et lumineux */
+@keyframes photoBeam{0%{top:0%;opacity:0}3%{opacity:1}97%{opacity:1}100%{top:100%;opacity:0}}
+.photo-beam-wrap{position:absolute;left:0;right:0;z-index:8;pointer-events:none;animation:photoBeam 3.5s ease-in-out infinite;}
+.photo-beam-halo-t{height:45px;background:linear-gradient(to top,rgba(255,255,255,.1),transparent);}
+.photo-beam-line{height:3px;background:linear-gradient(to right,transparent,rgba(255,255,255,.5) 15%,rgba(255,255,255,1) 40%,white 50%,rgba(255,255,255,1) 60%,rgba(255,255,255,.5) 85%,transparent);box-shadow:0 0 4px rgba(255,255,255,1),0 0 14px rgba(255,255,255,.95),0 0 35px rgba(255,255,255,.7),0 0 70px rgba(255,255,255,.4),0 0 120px rgba(255,255,255,.2);}
+.photo-beam-halo-b{height:45px;background:linear-gradient(to bottom,rgba(255,255,255,.1),transparent);}
+/* Halo ambiant derrière le cadre */
+.photo-ambient{position:absolute;width:460px;height:560px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.12) 0%,rgba(255,255,255,.06) 30%,rgba(255,255,255,.02) 60%,transparent 100%);filter:blur(20px);pointer-events:none;animation:textPulse 4s ease-in-out infinite;z-index:0;}
+.photo-placeholder-label{font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.25);text-transform:uppercase;position:absolute;bottom:16px;left:0;right:0;text-align:center;}
+
+/* Mesh dots scan identité */
+.mesh-dot{position:absolute;border-radius:50%;background:rgba(255,255,255,.9);animation:dotPulse 2s ease-in-out infinite;}
+
+/* Readout */
+.readout{position:absolute;right:-10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;}
+.readout-item{font-size:8px;letter-spacing:.28em;color:rgba(255,255,255,.2);text-transform:uppercase;text-align:right;}
+
+/* ============================================================
+   ██████████ SLIDE 2 : PARCOURS ██████████
+   ============================================================ */
+.parcours-main{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 60px 20px;}
+.slide-title-sm{font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:16px;opacity:0;animation:fadeInUp .5s forwards .2s,glitchA 10s ease-in-out infinite 3s,glitchColorA 10s ease-in-out infinite 3s;}
+.slide-big-h{font-size:48px;font-weight:200;letter-spacing:.06em;color:rgba(255,255,255,.88);margin-bottom:48px;opacity:0;animation:fadeInUp .7s forwards .4s;}
+
+.timeline{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2;}
+.t-step{flex:1;display:flex;flex-direction:column;align-items:center;opacity:0;}
+.ts1{animation:stepFadeIn .6s forwards .6s}.ts2{animation:stepFadeIn .6s forwards 1s}.ts3{animation:stepFadeIn .6s forwards 1.4s}.ts4{animation:stepFadeIn .6s forwards 1.8s}
+.t-num{font-size:28px;font-weight:200;letter-spacing:.08em;color:rgba(255,255,255,.9);margin-bottom:16px;animation:numPulse 4s ease-in-out infinite;}
+.ts2 .t-num{animation-delay:.8s}.ts3 .t-num{animation-delay:1.6s}.ts4 .t-num{animation-delay:2.4s}
+.t-dot{width:7px;height:7px;border-radius:50%;background:#fff;margin-bottom:20px;animation:dotPulse 2.5s ease-in-out infinite;}
+.ts2 .t-dot{animation-delay:.6s}.ts3 .t-dot{animation-delay:1.2s}.ts4 .t-dot{animation-delay:1.8s}
+.t-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:14px;}
+.t-text{font-size:15px;line-height:1.8;color:rgba(255,255,255,.55);text-align:center;max-width:160px;font-weight:300;}
+
+/* Aurores parcours */
+.aurora-wrap{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.aurora-el{position:absolute;border-radius:50%;filter:blur(40px);}
+.au1{width:600px;height:160px;top:20%;right:-80px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.055),rgba(200,230,255,.075),rgba(255,255,255,.035),transparent);animation:aurora1 9s ease-in-out infinite;}
+.au2{width:500px;height:130px;bottom:25%;left:-60px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.045),rgba(220,240,255,.065),transparent);animation:aurora2 12s ease-in-out infinite 3s;}
+
+/* ============================================================
+   ██████████ SLIDE 3 : PROJET PRO ██████████
+   ============================================================ */
+.orbit-system{position:relative;width:280px;height:280px;display:flex;align-items:center;justify-content:center;opacity:0;animation:fadeInUp .8s forwards .4s;}
+.ring-wrap{position:absolute;border-radius:50%;border:.5px solid;}
+.rw1{width:280px;height:280px;border-color:rgba(255,255,255,.07);animation:ringPulse 5s ease-in-out infinite,orbitSpin 50s linear infinite;}
+.rw2{width:210px;height:210px;border-color:rgba(255,255,255,.1);animation:ringPulse 4s ease-in-out infinite 1s,orbitSpinR 30s linear infinite;}
+.rw3{width:145px;height:145px;border-color:rgba(255,255,255,.14);animation:ringPulse 3.5s ease-in-out infinite .5s,orbitSpin 18s linear infinite;}
+.orb-dot{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff;top:50%;left:50%;margin:-3.5px;}
+.od1{animation:dotOrbit 12s linear infinite,dotGlow 2.5s ease-in-out infinite;}
+.od2{animation:dotOrbit2 8s linear infinite,dotGlow 2.5s ease-in-out infinite .8s;}
+.od3{animation:dotOrbit3 6s linear infinite,dotGlow 2.5s ease-in-out infinite 1.5s;}
+.word-fly{position:absolute;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.5);pointer-events:none;animation:wordFly linear infinite;}
+
+/* ============================================================
+   ██████████ SLIDE 4 : DAL ÉCLAIRAGE ██████████
+   ============================================================ */
+.dal-main{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}
+.dal-left{padding:32px 28px 32px 52px;display:flex;flex-direction:column;justify-content:center;border-right:.5px solid rgba(255,255,255,.05);}
+.dal-right{padding:32px 44px 32px 36px;display:flex;flex-direction:column;justify-content:center;}
+.dal-photo-wrap{position:relative;width:60%;aspect-ratio:3/4;opacity:0;animation:fadeInLeft .8s forwards .3s;}
+.dal-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0;}
+.dal-photo-inner{position:absolute;inset:0;background:rgba(255,255,255,.03);border:.5px solid rgba(255,255,255,.06);display:flex;align-items:flex-end;padding:14px;overflow:hidden;}
+.dal-photo-shimmer{position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.04),transparent);left:-100%;animation:shimmer 5s ease-in-out infinite 1s;}
+.dal-star{position:absolute;top:12px;right:12px;width:8px;height:8px;border-radius:50%;background:#fff;animation:starCore 3s ease-in-out infinite;z-index:5;}
+.dal-year{margin-top:16px;display:flex;align-items:center;gap:12px;opacity:0;animation:fadeInLeft .5s forwards 1s;}
+.dal-year-num{font-size:28px;font-weight:200;color:rgba(255,255,255,.7);letter-spacing:.05em;}
+.dal-year-lbl{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.22);line-height:1.6;}
+.ent-name{font-size:20px;font-weight:200;letter-spacing:.1em;color:rgba(255,255,255,.85);margin-bottom:20px;text-transform:uppercase;opacity:0;animation:fadeInRight .7s forwards .7s,glitchA 7s ease-in-out infinite 4s,glitchColorA 7s ease-in-out infinite 4s;}
+.ent-desc{font-size:15px;line-height:1.9;color:rgba(255,255,255,.4);margin-bottom:28px;opacity:0;animation:fadeInRight .6s forwards 1s;}
+.team-item{padding:14px 0;border-top:.5px solid rgba(255,255,255,.05);display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:start;opacity:0;}
+.ti1{animation:fadeInRight .5s forwards 1.2s}.ti2{animation:fadeInRight .5s forwards 1.5s}.ti3{animation:fadeInRight .5s forwards 1.8s}
+.team-name{font-size:11px;letter-spacing:.08em;color:rgba(255,255,255,.55);text-transform:uppercase;}
+.team-role{font-size:13px;color:rgba(255,255,255,.25);line-height:1.6;}
+/* Néons DAL */
+.neon-layer{position:absolute;inset:0;pointer-events:none;z-index:0;}
+.plasma-el{position:absolute;border-radius:50%;filter:blur(35px);}
+.pl1{width:420px;height:220px;top:-30px;left:-60px;background:radial-gradient(ellipse,rgba(180,200,255,.18) 0%,rgba(140,180,255,.08) 40%,transparent 70%);animation:aurora1 10s ease-in-out infinite;}
+.pl2{width:380px;height:200px;bottom:40px;right:-40px;background:radial-gradient(ellipse,rgba(200,220,255,.15) 0%,rgba(160,200,255,.06) 40%,transparent 70%);animation:aurora2 13s ease-in-out infinite 2s;}
+.neon-h{position:absolute;left:0;right:0;height:1px;pointer-events:none;}
+.nh1{top:28%;background:linear-gradient(to right,transparent,rgba(200,220,255,.12),rgba(220,235,255,.2),rgba(200,220,255,.12),transparent);animation:ringPulse 6s ease-in-out infinite;}
+.nh2{top:55%;background:linear-gradient(to right,transparent,rgba(180,210,255,.08),rgba(210,230,255,.15),rgba(180,210,255,.08),transparent);animation:ringPulse 8s ease-in-out infinite 2s;}
+.word-fly-dal{position:absolute;font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.35);pointer-events:none;animation:wordFly linear infinite;}
+
+/* ============================================================
+   ██████████ SLIDE 5 : MISSIONS ██████████
+   ============================================================ */
+.missions-main{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:32px 52px;overflow:hidden;}
+.missions-left{display:flex;flex-direction:column;justify-content:center;padding-right:48px;border-right:.5px solid rgba(255,255,255,.05);}
+.missions-right{display:flex;flex-direction:column;justify-content:center;padding-left:44px;gap:0;}
+.miss-item{padding:16px 0;border-bottom:.5px solid rgba(255,255,255,.05);display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start;opacity:0;}
+.mc1{animation:bulletReveal .5s forwards .8s}
+.mc2{animation:bulletReveal .5s forwards 1.1s}
+.mc3{animation:bulletReveal .5s forwards 1.4s}
+.mc4{animation:bulletReveal .5s forwards 1.7s}
+.mc5{animation:bulletReveal .5s forwards 2s}
+.mc-num{font-size:13px;letter-spacing:.2em;color:rgba(255,255,255,.25);padding-top:2px;}
+.mc-title{font-size:15px;color:rgba(255,255,255,.75);font-weight:400;margin-bottom:5px;letter-spacing:.03em;}
+.mc-sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);}
+.mission-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;opacity:0;animation:fadeInLeft .6s forwards 1.5s;}
+.mtag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.4);padding:8px 18px;border:.5px solid rgba(255,255,255,.12);position:relative;overflow:hidden;}
+.mtag::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:waveFlow 4s ease-in-out infinite;}
+.mtag{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.35);padding:7px 16px;border:.5px solid rgba(255,255,255,.1);position:relative;overflow:hidden;}
+.mtag::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);animation:waveFlow 4s ease-in-out infinite;}
+/* Ondes missions */
+.wave-origin{position:absolute;pointer-events:none;z-index:0;}
+.wo1{bottom:-60px;left:-60px;}.wo2{top:-80px;right:-40px;}
+.wave-ring{position:absolute;border-radius:50%;border:.5px solid rgba(255,255,255,.15);transform:scale(.1);}
+.wr-base{width:300px;height:300px;top:-150px;left:-150px;}
+.wr1{animation:waveExpand 5s ease-out infinite;}.wr2{animation:waveExpand2 5s ease-out infinite 1.6s;}.wr3{animation:waveExpand3 5s ease-out infinite 3.2s;}
+.wr4{border-color:rgba(255,255,255,.1);animation:waveExpand 6s ease-out infinite .8s;}.wr5{border-color:rgba(200,220,255,.12);animation:waveExpand2 6s ease-out infinite 2.4s;}.wr6{border-color:rgba(220,235,255,.08);animation:waveExpand3 6s ease-out infinite 4s;}
+.wave-line{position:absolute;left:0;right:0;height:1px;}
+.wl1{top:22%;background:linear-gradient(to right,transparent,rgba(255,255,255,.18) 30%,rgba(255,255,255,.35) 50%,rgba(255,255,255,.18) 70%,transparent);animation:waveFlow 8s ease-in-out infinite;}
+.wl2{top:38%;background:linear-gradient(to right,transparent,rgba(200,220,255,.12) 35%,rgba(220,235,255,.25) 50%,rgba(200,220,255,.12) 65%,transparent);animation:waveFlow2 10s ease-in-out infinite 2s;}
+.wl3{top:58%;background:linear-gradient(to right,transparent,rgba(255,255,255,.14) 30%,rgba(255,255,255,.28) 50%,rgba(255,255,255,.14) 70%,transparent);animation:waveFlow 9s ease-in-out infinite 5s;}
+.wl4{top:76%;background:linear-gradient(to right,transparent,rgba(180,210,255,.1) 35%,rgba(200,225,255,.2) 50%,rgba(180,210,255,.1) 65%,transparent);animation:waveFlow2 12s ease-in-out infinite 1s;}
+/* Oscilloscope */
+.osc-wrap{position:absolute;bottom:60px;left:0;right:0;height:60px;pointer-events:none;z-index:0;opacity:.25;}
+/* Pulse coin haut droit missions */
+.pulse-anchor{position:absolute;top:75px;right:44px;pointer-events:none;z-index:4;}
+.pulse-dot-sm{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;top:0;left:0;transform:translate(-50%,-50%);animation:starCore 4s ease-in-out infinite;}
+.pulse-ring-sm{position:absolute;border-radius:50%;border:.5px solid;width:50px;height:50px;top:0;left:0;transform:translate(-50%,-50%) scale(.2);}
+.prs1{border-color:rgba(255,255,255,.6);animation:waveExpand 4s ease-out infinite;}
+.prs2{border-color:rgba(255,255,255,.3);animation:waveExpand2 4s ease-out infinite 1.3s;}
+
+/* ============================================================
+   ██████████ SLIDE 6 : POSTS INSTAGRAM ██████████
+   ============================================================ */
+.posts-main{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:220px 1fr;gap:0;padding:24px 40px 20px 48px;overflow:hidden;}
+.posts-left{display:flex;flex-direction:column;justify-content:center;padding-right:28px;border-right:.5px solid rgba(255,255,255,.05);}
+.posts-right{padding-left:28px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:calc(100vh - 140px);}
+.posts-right::-webkit-scrollbar{display:none;}
+.cat-label-post{font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:10px;padding-bottom:6px;border-bottom:.5px solid rgba(255,255,255,.06);}
+.cat-section-post{opacity:0;margin-bottom:60px;}
+.csp1{animation:fadeInRight .5s forwards .6s}.csp2{animation:fadeInRight .5s forwards .9s}.csp3{animation:fadeInRight .5s forwards 1.2s}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.prod-grid.two-c{grid-template-columns:repeat(2,1fr);}
+.prod-card{position:relative;border:.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s,border-color .3s;opacity:0;animation:cardReveal .4s forwards;}
+.prod-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 18px 45px rgba(0,0,0,.7),0 0 22px rgba(255,255,255,.07);border-color:rgba(255,255,255,.28);z-index:10;}
+.prod-card:hover .card-shimmer{animation:shimmer .9s ease-in-out;}
+.prod-card:hover .c-tl{border-color:rgba(255,255,255,.55)!important;}.prod-card:hover .c-br{border-color:rgba(255,255,255,.55)!important;}
+.pca{animation-delay:.7s}.pcb{animation-delay:.82s}.pcc{animation-delay:.94s}.pcd{animation-delay:1.06s}
+.pce{animation-delay:1s}.pcf{animation-delay:1.12s}.pcg{animation-delay:1.24s}
+.pch{animation-delay:1.1s}.pci{animation-delay:1.22s}
+.pcj{animation-delay:1.3s}.pck{animation-delay:1.45s}
+/* Toutes les prod-img au même ratio que les suspensions (3/4 portrait) */
+.prod-img{width:100%;aspect-ratio:3/4;background:rgba(255,255,255,.02);position:relative;overflow:hidden;}
+.prod-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+/* Supprimer les variantes sq et land - tout en 3/4 */
+.prod-img.sq{aspect-ratio:3/4;}
+.prod-img.land{aspect-ratio:3/4;}
+
+/* ============================================================
+   ██████████ SLIDE 7 : STORIES ██████████
+   ============================================================ */
+.stories-main{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:220px 1fr;gap:0;padding:24px 40px 20px 48px;}
+.stories-left{display:flex;flex-direction:column;justify-content:center;padding-right:28px;border-right:.5px solid rgba(255,255,255,.05);}
+.stories-right{padding-left:28px;display:flex;flex-direction:column;gap:14px;overflow-y:auto;max-height:calc(100vh - 140px);}
+.stories-right::-webkit-scrollbar{display:none;}
+.cat-label-story{font-size:8px;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:10px;padding-bottom:6px;border-bottom:.5px solid rgba(255,255,255,.06);}
+.cat-section-story{opacity:0;margin-bottom:60px;}
+.css1{animation:fadeInRight .5s forwards .6s}.css2{animation:fadeInRight .5s forwards .9s}
+.stories-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;position:relative;}
+.story-card{position:relative;border:.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);aspect-ratio:3/4;overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s,border-color .3s;opacity:0;animation:cardReveal .4s forwards;}
+.story-card:hover{transform:translateY(-10px) scale(1.04);box-shadow:0 20px 50px rgba(0,0,0,.7),0 0 25px rgba(255,255,255,.07);border-color:rgba(255,255,255,.3);z-index:10;}
+.story-card:hover .card-shimmer{animation:shimmer .9s ease-in-out;}
+.story-card:hover .c-tl{border-color:rgba(255,255,255,.55)!important;}.story-card:hover .c-br{border-color:rgba(255,255,255,.55)!important;}
+.sc1{animation-delay:.7s}.sc2{animation-delay:.82s}.sc3{animation-delay:.94s}.sc4{animation-delay:1.06s}
+.sc5{animation-delay:1.1s}.sc6{animation-delay:1.22s}.sc7{animation-delay:1.34s}.sc8{animation-delay:1.46s}
+.story-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+/* Scanner stories UNE SEULE FOIS */
+.scan-beam-stories{position:absolute;left:0;right:0;z-index:20;pointer-events:none;}
+.sbs-halo-t{height:40px;background:linear-gradient(to top,rgba(255,255,255,.07),transparent);}
+.sbs-line{height:2px;background:linear-gradient(to right,transparent,rgba(255,255,255,.3) 10%,rgba(255,255,255,.95) 40%,white 50%,rgba(255,255,255,.95) 60%,rgba(255,255,255,.3) 90%,transparent);box-shadow:0 0 4px rgba(255,255,255,1),0 0 14px rgba(255,255,255,.9),0 0 35px rgba(255,255,255,.6),0 0 70px rgba(255,255,255,.3);}
+.sbs-halo-b{height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.07),transparent);}
+@keyframes scanOnce{0%{top:0%;opacity:0}3%{opacity:1}97%{opacity:1}100%{top:100%;opacity:0}}
+.scan-beam-stories{animation:scanOnce 3s ease-in-out 1 forwards;}
+
+/* ============================================================
+   ██████████ SLIDE 8 : VIDÉO & SHOOTING ██████████
+   ============================================================ */
+.vshot-main{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:220px 1fr;padding:24px 44px 20px 48px;gap:0;}
+.vshot-left{display:flex;flex-direction:column;justify-content:flex-start;padding-right:28px;border-right:.5px solid rgba(255,255,255,.05);padding-top:40px;position:sticky;top:0;align-self:flex-start;}
+.vshot-right{padding-left:28px;display:flex;flex-direction:column;gap:12px;justify-content:flex-start;overflow-y:auto;padding-top:16px;padding-bottom:16px;max-height:calc(100vh - 140px);}
+.vshot-right::-webkit-scrollbar{display:none;}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;margin-top:60px;opacity:0;}
+.sh1{animation:fadeInRight .5s forwards .6s}.sh2{animation:fadeInRight .5s forwards .8s}
+.sh-num{font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.18);text-transform:uppercase;}
+.sh-label{font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,255,255,.28);}
+.sh-line{flex:1;height:.5px;background:rgba(255,255,255,.07);}
+.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.m-card{position:relative;border:.5px solid rgba(255,255,255,.1);background:rgba(255,255,255,.025);aspect-ratio:3/4;overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s,border-color .3s;opacity:0;animation:cardReveal .4s forwards;}
+.m-card:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 18px 45px rgba(0,0,0,.7),0 0 22px rgba(255,255,255,.07);border-color:rgba(255,255,255,.28);z-index:10;}
+.m-card:hover .card-shimmer{animation:shimmer .9s ease-in-out;}
+.m-card:hover .c-tl{border-color:rgba(255,255,255,.55)!important;}.m-card:hover .c-br{border-color:rgba(255,255,255,.55)!important;}
+.mv1{animation-delay:.7s}.mv2{animation-delay:.82s}.mv3{animation-delay:.94s}.mv4{animation-delay:1s}.mv5{animation-delay:1.12s}.mv6{animation-delay:1.24s}
+.m-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.m-card.video-card{grid-column:1/2;aspect-ratio:3/4;}
+.play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:.5px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);animation:playPulse 3s ease-in-out infinite;}
+.play-tri{width:0;height:0;border-style:solid;border-width:6px 0 6px 12px;border-color:transparent transparent transparent rgba(255,255,255,.8);margin-left:3px;}
+
+/* ============================================================
+   ██████████ SLIDE 9 : CARTE DE VISITE ██████████
+   ============================================================ */
+.cv-main{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr 1fr;padding:32px 52px;gap:40px;overflow:hidden;}
+.cv-left{display:flex;flex-direction:column;justify-content:center;}
+.cv-right{display:flex;flex-direction:column;justify-content:flex-start;gap:16px;position:relative;overflow-y:auto;padding-top:20px;padding-bottom:20px;}
+.cv-right::-webkit-scrollbar{display:none;}
+.big-num{font-size:80px;font-weight:200;color:rgba(255,255,255,.05);line-height:1;margin-bottom:-20px;letter-spacing:-.02em;opacity:0;animation:fadeInLeft .5s forwards .2s;}
+.blocks-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;}
+.blk-full{grid-column:1/3;}
+.onde-glow{position:absolute;width:380px;height:220px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;animation:ondeGlowCore 4s ease-in-out infinite;filter:blur(30px);pointer-events:none;z-index:1;}
+.onde-light{position:absolute;top:50%;left:50%;pointer-events:none;z-index:1;}
+.onde-ring{position:absolute;border-radius:50%;border:.5px solid rgba(255,255,255,.5);width:100px;height:60px;}
+.or1{animation:ondeRing1 4s ease-out infinite;}.or2{border-color:rgba(255,255,255,.3);animation:ondeRing2 4s ease-out infinite 1.3s;}.or3{border-color:rgba(255,255,255,.15);animation:ondeRing3 4s ease-out infinite 2.6s;}
+.halo-ring-cv{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.06);pointer-events:none;z-index:0;}
+.hrc1{width:320px;height:320px;top:50%;right:25%;transform:translate(50%,-50%);animation:haloFade 5s ease-in-out infinite,haloRotate 30s linear infinite;}
+.hrc2{width:240px;height:240px;top:50%;right:25%;border-style:dashed;border-color:rgba(255,255,255,.04);animation:haloFade 6s ease-in-out infinite 1s,haloRotate 20s linear infinite reverse;}
+.conv-l{position:absolute;height:.5px;pointer-events:none;z-index:0;}
+.cvl1{top:35%;left:0;width:20%;background:linear-gradient(to right,transparent,rgba(255,255,255,.15));opacity:0;animation:lineConverge 3s ease-out forwards 1.5s,textPulse 4s ease-in-out infinite 2s;}
+.cvl2{top:50%;left:0;width:18%;background:linear-gradient(to right,transparent,rgba(255,255,255,.2));opacity:0;animation:lineConverge 3s ease-out forwards 1.8s,textPulse 4s ease-in-out infinite 2.5s;}
+.cv-cards-row{display:flex;flex-direction:column;gap:16px;position:relative;z-index:3;width:85%;}
+.cv-card{position:relative;border:.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025);aspect-ratio:16/9;overflow:hidden;cursor:pointer;transition:transform .4s cubic-bezier(.25,.46,.45,.94),box-shadow .4s,border-color .3s;opacity:0;animation:cardReveal .5s forwards;z-index:3;width:100%;}
+.cv-card:hover{transform:translateY(-10px) rotateX(3deg) scale(1.04);box-shadow:0 24px 60px rgba(0,0,0,.8),0 0 30px rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);}
+.cv-card:hover .card-shimmer{animation:shimmer .9s ease-in-out;}
+.cv-card:hover .c-tl{border-color:rgba(255,255,255,.6)!important;}.cv-card:hover .c-br{border-color:rgba(255,255,255,.6)!important;}
+.cvc1{animation-delay:.8s}.cvc2{animation-delay:1s}
+.cv-card img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.cv-label{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.2);opacity:0;transition:opacity .3s;}
+.cv-card:hover .cv-label{opacity:1;}
+.cv-wide{grid-column:1/3;aspect-ratio:2/1;}
+.cv-divider{height:.5px;background:linear-gradient(to right,transparent,rgba(255,255,255,.1),transparent);opacity:0;animation:fadeInRight .6s forwards 1.4s;position:relative;z-index:3;}
+.float-tag-cv{position:absolute;font-size:8px;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.2);padding:5px 12px;border:.5px solid rgba(255,255,255,.08);opacity:0;animation:blockFade .5s forwards 2.2s;bottom:-8px;right:0;z-index:3;}
+
+/* ============================================================
+   ██████████ SLIDE 10 : COMPÉTENCES + CONTACT ██████████
+   ============================================================ */
+.last-main{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;padding:36px 52px;gap:0;align-items:center;}
+.last-sep{background:rgba(255,255,255,.06);margin:0 28px;height:0;animation:lineGrowV .8s forwards 1s;align-self:stretch;}
+.last-col{display:flex;flex-direction:column;justify-content:center;padding:0 32px;}
+.last-col-l{padding-left:0;}.last-col-r{padding-right:0;}
+.col-tag-last{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:14px;opacity:0;animation:fadeInUp .4s forwards .3s;}
+.col-title-last{font-size:34px;font-weight:200;color:rgba(255,255,255,.88);margin-bottom:24px;letter-spacing:.02em;opacity:0;animation:fadeInUp .6s forwards .6s,glitchA 10s ease-in-out infinite 4s,glitchColorA 10s ease-in-out infinite 4s;}
+.divider-col{height:.5px;background:rgba(255,255,255,.1);width:0;margin-bottom:20px;animation:lineGrowH .7s forwards .9s;}
+.bullet-list{display:flex;flex-direction:column;gap:0;}
+.bullet{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:.5px solid rgba(255,255,255,.04);opacity:0;}
+.bl1{animation:bulletReveal .4s forwards 1.1s}.bl2{animation:bulletReveal .4s forwards 1.25s}.bl3{animation:bulletReveal .4s forwards 1.4s}.bl4{animation:bulletReveal .4s forwards 1.55s}.bl5{animation:bulletReveal .4s forwards 1.7s}
+.bl6{animation:bulletReveal .4s forwards 1.1s}.bl7{animation:bulletReveal .4s forwards 1.25s}.bl8{animation:bulletReveal .4s forwards 1.4s}.bl9{animation:bulletReveal .4s forwards 1.55s}.bl10{animation:bulletReveal .4s forwards 1.7s}
+.bullet-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.5);flex-shrink:0;animation:dotPulse 3s ease-in-out infinite;}
+.bl2 .bullet-dot{animation-delay:.3s}.bl3 .bullet-dot{animation-delay:.6s}.bl4 .bullet-dot{animation-delay:.9s}.bl5 .bullet-dot{animation-delay:1.2s}
+.bl7 .bullet-dot{animation-delay:.4s}.bl8 .bullet-dot{animation-delay:.8s}.bl9 .bullet-dot{animation-delay:1.2s}.bl10 .bullet-dot{animation-delay:1.6s}
+.bull.t-text{font-size:15px;color:rgba(255,255,255,.5);font-weight:300;letter-spacing:.02em;}
+
+/* Contact centre */
+.col-contact-c{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;gap:0;}
+.star-wrap-last{position:relative;margin-bottom:28px;opacity:0;animation:fadeInUp .6s forwards .5s;}
+.star-dot-last{width:10px;height:10px;border-radius:50%;background:#fff;margin:0 auto;animation:starCore 3s ease-in-out infinite;}
+.sr-h{position:absolute;top:50%;left:50%;width:60px;height:1.5px;background:linear-gradient(to right,rgba(255,255,255,.95),transparent);transform:translateY(-50%);transform-origin:left center;animation:starRay 3s ease-in-out infinite;}
+.sr-h2{position:absolute;top:50%;right:50%;width:60px;height:1.5px;background:linear-gradient(to left,rgba(255,255,255,.95),transparent);transform:translateY(-50%);animation:starRay 3s ease-in-out infinite .3s;}
+.sr-v{position:absolute;left:50%;top:50%;width:1.5px;height:60px;background:linear-gradient(to bottom,rgba(255,255,255,.95),transparent);transform:translateX(-50%);animation:starRayV 3s ease-in-out infinite .15s;}
+.sr-v2{position:absolute;left:50%;bottom:50%;width:1.5px;height:60px;background:linear-gradient(to top,rgba(255,255,255,.95),transparent);transform:translateX(-50%);animation:starRayV 3s ease-in-out infinite .45s;}
+.merci-txt{font-size:10px;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:12px;opacity:0;animation:fadeInUp .5s forwards .9s;}
+.contact-title-last{font-size:26px;font-weight:200;color:rgba(255,255,255,.88);margin-bottom:32px;opacity:0;animation:fadeInUp .7s forwards 1.1s,glitchA 8s ease-in-out infinite 5s,glitchColorA 8s ease-in-out infinite 5s;}
+.contact-divider-last{width:0;height:.5px;background:rgba(255,255,255,.12);margin:0 auto 28px;animation:lineGrowH .8s forwards 1.4s;}
+.contact-item{display:flex;align-items:center;gap:12px;margin-bottom:16px;opacity:0;}
+.ci1{animation:fadeInUp .5s forwards 1.6s}.ci2{animation:fadeInUp .5s forwards 1.85s}
+.contact-icon{width:28px;height:28px;border-radius:50%;border:.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-icon svg{width:12px;height:12px;stroke:rgba(255,255,255,.5);fill:none;stroke-width:1.5;}
+.contact-val{font-size:15px;color:rgba(255,255,255,.5);letter-spacing:.03em;font-weight:300;}
+.word-fly-last{position:absolute;font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.3);pointer-events:none;animation:wordFly linear infinite;}
+.wfl1{left:30%;animation-duration:5s;animation-delay:.5s;bottom:5%}
+.wfl2{left:55%;animation-duration:6s;animation-delay:2s;bottom:8%}
+.wfl3{left:20%;animation-duration:4.5s;animation-delay:3.5s;bottom:3%}
+
+/* ============================================================
+   TEXTE COMMUN
+   ============================================================ */
+.sec-tag-c{font-size:9px;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:12px;opacity:0;animation:fadeInLeft .5s forwards .2s;}
+.big-title-c{font-size:30px;font-weight:200;line-height:1.1;color:rgba(255,255,255,.9);margin-bottom:16px;opacity:0;animation:fadeInLeft .7s forwards .5s,glitchA 9s ease-in-out infinite 4s,glitchColorA 9s ease-in-out infinite 4s;}
+.divider-c{height:.5px;background:rgba(255,255,255,.1);width:0;margin-bottom:18px;animation:lineGrowH .8s forwards .9s;}
+.blk-c{margin-bottom:14px;opacity:0;}
+.bc1{animation:blockFade .5s forwards 1.1s}.bc2{animation:blockFade .5s forwards 1.3s}.bc3{animation:blockFade .5s forwards 1.5s}.bc4{animation:blockFade .5s forwards 1.7s}.bc5{animation:blockFade .5s forwards 1.9s}
+.blk-lbl-c{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:4px;padding-bottom:4px;border-bottom:.5px solid rgba(255,255,255,.05);}
+.blk-txt-c{font-size:14px;line-height:1.75;color:rgba(255,255,255,.38);}
+.blk-txt-c.accent{color:rgba(255,255,255,.55);font-style:italic;}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     BOUTONS NAVIGATION
+     ============================================================ -->
+<button class="nav-btn" id="btn-prev" onclick="navigate(-1)">&#8592;</button>
+<button class="nav-btn" id="btn-next" onclick="navigate(1)">&#8594;</button>
+
+<!-- ============================================================
+     SLIDE 0 : INTRO / SCANNER
+     ============================================================ -->
+<div class="slide active" id="slide-intro">
+  <div class="grid-bg"></div>
+  <div class="scanline"></div>
+
+  <!-- PHASE 1 : ACTIVATION -->
+  <div class="phase active" id="phase-activation" style="text-align:center;padding:40px;align-items:center;justify-content:center;flex-direction:column;position:relative;z-index:6;height:100vh;">
+    <!-- Scan pleine page + coins décoratifs - DERRIÈRE les textes -->
+    <div class="activation-frame">
+      <div class="act-corner act-tl"></div>
+      <div class="act-corner act-tr"></div>
+      <div class="act-corner act-bl"></div>
+      <div class="act-corner act-br"></div>
+      <div class="act-scan">
+        <div class="act-scan-halo-t"></div>
+        <div class="act-scan-line"></div>
+        <div class="act-scan-halo-b"></div>
+      </div>
+    </div>
+    <!-- TEXTE INTRO grand, centré au milieu de la page -->
+    <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;width:100%;">
+      <p class="sys-line">Système sécurisé · Portfolio 2025</p>
+      <p class="sys-line">Authentification biométrique requise</p>
+      <p class="sys-line">Initialisation du protocole d'accès...</p>
+      <div class="divider-intro"></div>
+      <p class="activation-title">Code secret activé</p>
+      <p class="secret-code">N · G · 2 0 2 5<span class="cursor-blink"></span></p>
+      <button class="launch-btn" id="btnLaunch">Lancer le scan d'accès ↗</button>
+    </div>
+  </div>
+
+  <!-- PHASE 2 : SCANNER -->
+  <div class="phase" id="phase-scanner">
+    <p class="scanner-label">Analyzing identity · biometric scan</p>
+    <div class="scanner-zone">
+      <div class="face-wrap">
+        <div class="face-corner fc-tl"></div><div class="face-corner fc-tr"></div>
+        <div class="face-corner fc-bl"></div><div class="face-corner fc-br"></div>
+        <div class="floor-glow"></div>
+        <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 240 300" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="fgr" cx="50%" cy="42%" r="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.2)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs>
+          <ellipse cx="120" cy="130" rx="85" ry="105" fill="url(#fgr)" style="animation:ringPulse 4s ease-in-out infinite"/>
+          <path d="M120 22C72 22 38 62 38 108C38 156 54 192 78 214C92 226 120 242 120 242C120 242 148 226 162 214C186 192 202 156 202 108C202 62 168 22 120 22Z" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+          <line x1="58" y1="85" x2="182" y2="85" stroke="rgba(255,255,255,0.08)" stroke-width="0.5" stroke-dasharray="3,4"/>
+          <line x1="44" y1="115" x2="196" y2="115" stroke="rgba(255,255,255,0.08)" stroke-width="0.5" stroke-dasharray="3,4"/>
+          <line x1="46" y1="148" x2="194" y2="148" stroke="rgba(255,255,255,0.08)" stroke-width="0.5" stroke-dasharray="3,4"/>
+          <line x1="58" y1="178" x2="182" y2="178" stroke="rgba(255,255,255,0.07)" stroke-width="0.5" stroke-dasharray="3,4"/>
+          <line x1="120" y1="22" x2="120" y2="238" stroke="rgba(255,255,255,0.08)" stroke-width="0.5" stroke-dasharray="3,4"/>
+          <polygon points="120,85 86,115 154,115" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <polygon points="120,148 86,115 154,115" fill="none" stroke="rgba(255,255,255,0.11)" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <circle cx="86" cy="115" r="3.5" fill="rgba(255,255,255,0.95)" style="animation:dotPulse 2s ease-in-out infinite"/>
+          <circle cx="154" cy="115" r="3.5" fill="rgba(255,255,255,0.95)" style="animation:dotPulse 2s ease-in-out infinite;animation-delay:.3s"/>
+          <circle cx="120" cy="85" r="3" fill="rgba(255,255,255,0.75)" style="animation:dotPulse 2.5s ease-in-out infinite;animation-delay:.6s"/>
+          <circle cx="120" cy="148" r="3.5" fill="rgba(255,255,255,0.95)" style="animation:dotPulse 2s ease-in-out infinite;animation-delay:.9s"/>
+          <circle cx="94" cy="178" r="3" fill="rgba(255,255,255,0.85)" style="animation:dotPulse 2.2s ease-in-out infinite;animation-delay:1.1s"/>
+          <circle cx="146" cy="178" r="3" fill="rgba(255,255,255,0.85)" style="animation:dotPulse 2.2s ease-in-out infinite;animation-delay:1.4s"/>
+          <circle cx="120" cy="206" r="3" fill="rgba(255,255,255,0.65)" style="animation:dotPulse 3s ease-in-out infinite;animation-delay:1.7s"/>
+          <circle cx="55" cy="130" r="2.5" fill="rgba(255,255,255,0.55)" style="animation:dotPulse 2.8s ease-in-out infinite;animation-delay:.4s"/>
+          <circle cx="185" cy="130" r="2.5" fill="rgba(255,255,255,0.55)" style="animation:dotPulse 2.8s ease-in-out infinite;animation-delay:.8s"/>
+        </svg>
+      </div>
+      <div class="big-beam">
+        <div class="big-beam-top"></div>
+        <div class="big-beam-core"></div>
+        <div class="big-beam-bot"></div>
+      </div>
+    </div>
+    <div class="prog-area">
+      <p class="prog-label">Vérification biométrique en cours</p>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+      <p class="prog-pct" id="progPct">0%</p>
+    </div>
+  </div>
+
+  <!-- PHASE 3 : SUCCESS -->
+  <div class="phase" id="phase-success">
+    <div class="success-rings">
+      <div class="ring ring1"></div><div class="ring ring2"></div><div class="ring ring3"></div>
+      <div class="check-wrap"><div class="check"></div></div>
+    </div>
+    <!-- TEXTE SUCCÈS -->
+    <p class="success-title">Accès autorisé</p>
+    <p class="success-sub">Identité confirmée · Biométrie validée</p>
+    <p class="access-line">Chargement du portfolio de Nolwen Goufan...</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 1 : IDENTITÉ
+     ============================================================ -->
+<div class="slide" id="slide-identity">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-1"></div>
+  </div>
+
+  <div class="slide-main">
+    <div class="col-left-txt">
+      <!-- TEXTE SLIDE 1 -->
+      <p class="identity-tag">Profil identifié · Digital Creator</p>
+      <div style="margin-bottom:20px;">
+        <span class="name-first">Nolwen</span>
+        <span class="name-last">Goufan</span>
+      </div>
+      <div class="divider-line"></div>
+      <p class="role-line">Digital Creator · My Digital School B2</p>
+      <p class="school-line">Alternance · DAL Éclairage · Carouge</p>
+      <p class="desc-txt">Je crée des contenus visuels, des stratégies sociales et des identités de marque qui parlent avant même d'être lus.</p>
+      <div class="data-tags" style="justify-content:center;">
+        <span class="data-tag">Social media</span>
+        <span class="data-tag">Identité visuelle</span>
+      </div>
+    </div>
+    <div class="col-right-media">
+      <div style="position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;">
+        <!-- DONNÉES READOUT SLIDE 1 -->
+        <span class="readout-item" style="font-size:8px;letter-spacing:.28em;color:rgba(255,255,255,.2);text-transform:uppercase;text-align:right;animation:textPulse 5s ease-in-out infinite;">ID · NG2025</span>
+        <span class="readout-item" style="font-size:8px;letter-spacing:.28em;color:rgba(255,255,255,.2);text-transform:uppercase;text-align:right;animation:textPulse 5s ease-in-out infinite 1s;">Status · Active</span>
+        <span class="readout-item" style="font-size:8px;letter-spacing:.28em;color:rgba(255,255,255,.2);text-transform:uppercase;text-align:right;animation:textPulse 5s ease-in-out infinite 2s;">Level · B2</span>
+      </div>
+      <div class="photo-frame-id">
+        <div class="photo-ambient"></div>
+        <!-- PHOTO PORTRAIT → remplace portrait.jpg par ta photo -->
+        <!-- L'image est en dessous — le scan et les points passent PAR DESSUS -->
+        <img src="images/portrait.jpg" alt="Portrait Nolwen" onerror="this.style.display='none'" style="mix-blend-mode:luminosity;opacity:0.85;">
+        <div class="pf-corner pfc-tl"></div><div class="pf-corner pfc-tr"></div>
+        <div class="pf-corner pfc-bl"></div><div class="pf-corner pfc-br"></div>
+        <div class="img-v-line"></div>
+        <!-- Mesh dots par dessus la photo -->
+        <div class="mesh-dot" style="width:5px;height:5px;top:32%;left:38%;animation-delay:.0s;position:absolute;z-index:9;"></div>
+        <div class="mesh-dot" style="width:5px;height:5px;top:32%;left:62%;animation-delay:.3s;position:absolute;z-index:9;"></div>
+        <div class="mesh-dot" style="width:4px;height:4px;top:24%;left:50%;animation-delay:.6s;position:absolute;z-index:9;"></div>
+        <div class="mesh-dot" style="width:5px;height:5px;top:44%;left:50%;animation-delay:.9s;position:absolute;z-index:9;"></div>
+        <div class="mesh-dot" style="width:4px;height:4px;top:54%;left:40%;animation-delay:1.1s;position:absolute;z-index:9;"></div>
+        <div class="mesh-dot" style="width:4px;height:4px;top:54%;left:60%;animation-delay:1.4s;position:absolute;z-index:9;"></div>
+        <div class="mesh-dot" style="width:3px;height:3px;top:62%;left:50%;animation-delay:1.7s;position:absolute;z-index:9;"></div>
+        <!-- Beam scanner par dessus tout -->
+        <div class="photo-beam-wrap">
+          <div class="photo-beam-halo-t"></div>
+          <div class="photo-beam-line"></div>
+          <div class="photo-beam-halo-b"></div>
+        </div>
+        <div class="photo-floor-id"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>Identity verified</span></div>
+    <span class="bb-right">My Digital School</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 2 : PARCOURS
+     ============================================================ -->
+<div class="slide" id="slide-parcours">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="aurora-wrap"><div class="aurora-el au1"></div><div class="aurora-el au2"></div></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-2"></div>
+  </div>
+
+  <div class="parcours-main">
+    <!-- TITRE SLIDE 2 -->
+    <p class="slide-title-sm">02 — Parcours</p>
+    <p class="slide-big-h">Mon chemin.</p>
+
+    <div style="position:relative;">
+      <svg style="position:absolute;top:-8px;left:0;right:0;height:60px;overflow:visible;width:100%;" viewBox="0 0 900 55" preserveAspectRatio="none">
+        <path d="M112 45 Q225 5 338 45" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8" stroke-dasharray="300" stroke-dashoffset="300" style="animation:arcDraw 1s forwards 1.2s"/>
+        <path d="M338 45 Q451 5 564 45" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8" stroke-dasharray="300" stroke-dashoffset="300" style="animation:arcDraw 1s forwards 1.6s"/>
+        <path d="M564 45 Q677 5 790 45" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.8" stroke-dasharray="300" stroke-dashoffset="300" style="animation:arcDraw 1s forwards 2s"/>
+        <polygon points="335,42 342,48 342,36" fill="rgba(255,255,255,0.3)" style="opacity:0;animation:stepFadeIn .4s forwards 1.4s"/>
+        <polygon points="561,42 568,48 568,36" fill="rgba(255,255,255,0.3)" style="opacity:0;animation:stepFadeIn .4s forwards 1.8s"/>
+        <polygon points="787,42 794,48 794,36" fill="rgba(255,255,255,0.3)" style="opacity:0;animation:stepFadeIn .4s forwards 2.2s"/>
+      </svg>
+
+      <div class="timeline">
+        <!-- ÉTAPES PARCOURS -->
+        <div class="t-step ts1"><p class="t-num">01</p><div class="t-dot"></div><p class="t-label">Diplôme</p><p class="t-text">Obtention<br>du Bac</p></div>
+        <div class="t-step ts2"><p class="t-num">02</p><div class="t-dot"></div><p class="t-label">Université</p><p class="t-text">2 ans de fac,<br>suivis d'une<br>réorientation</p></div>
+        <div class="t-step ts3"><p class="t-num">03</p><div class="t-dot"></div><p class="t-label">École</p><p class="t-text">Intégration à<br>My Digital School</p></div>
+        <div class="t-step ts4"><p class="t-num">04</p><div class="t-dot"></div><p class="t-label">Alternance</p><p class="t-text">Contrat avec<br>DAL Éclairage<br>à Carouge</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>Parcours · chargé</span></div>
+    <span class="bb-right">My Digital School</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 3 : PROJET PROFESSIONNEL
+     ============================================================ -->
+<div class="slide" id="slide-projet">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="aurora-wrap"><div class="aurora-el au1"></div><div class="aurora-el au2"></div></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-3"></div>
+  </div>
+
+  <div class="slide-main">
+    <div class="col-left-txt">
+      <!-- TEXTE PROJET PRO -->
+      <p class="sec-tag-c">03 — Projet professionnel</p>
+      <h2 class="big-title-c" style="font-size:42px;">L'avenir<br>se construit<br>maintenant.</h2>
+      <p style="font-size:12px;letter-spacing:.1em;color:rgba(255,255,255,.25);margin-bottom:32px;opacity:0;animation:fadeInLeft .5s forwards .9s;">My Digital School · B2 · 2025</p>
+      <div class="divider-c"></div>
+      <div class="blk-c bc1"><p class="blk-lbl-c">Projet</p><p class="blk-txt-c">À l'issue de mon B2, je souhaite poursuivre mes études dans le domaine du digital afin de continuer à approfondir mes compétences.</p></div>
+      <div class="blk-c bc2"><p class="blk-lbl-c">Alternance</p><p class="blk-txt-c">Mon expérience chez DAL Éclairage a confirmé mon intérêt pour le travail en entreprise et ma passion pour la création de contenus.</p></div>
+    </div>
+    <div class="col-right-media">
+      <!-- Mots qui s'envolent -->
+      <div class="word-fly" style="bottom:8%;left:10%;animation-duration:4s;animation-delay:.5s;">digital</div>
+      <div class="word-fly" style="bottom:12%;left:25%;animation-duration:5s;animation-delay:1.8s;">création</div>
+      <div class="word-fly" style="bottom:6%;left:50%;animation-duration:4.5s;animation-delay:3.2s;">avenir</div>
+      <div class="word-fly" style="bottom:15%;left:65%;animation-duration:3.8s;animation-delay:5s;">vision</div>
+      <div class="word-fly" style="bottom:5%;left:5%;animation-duration:5.5s;animation-delay:2.4s;">ambition</div>
+      <div class="word-fly" style="bottom:10%;left:40%;animation-duration:4.2s;animation-delay:7s;">futur</div>
+      <!-- Système orbital -->
+      <div class="orbit-system">
+        <div class="ring-wrap rw1"></div><div class="ring-wrap rw2"></div><div class="ring-wrap rw3"></div>
+        <div class="orb-dot od1"></div><div class="orb-dot od2"></div><div class="orb-dot od3"></div>
+        <div class="star-core" style="z-index:10;position:relative;">
+          <div class="star-ray-h"></div><div class="star-ray-h2"></div><div class="star-ray-v"></div><div class="star-ray-v2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>Projet pro · chargé</span></div>
+    <span class="bb-right">My Digital School</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 4 : DAL ÉCLAIRAGE
+     ============================================================ -->
+<div class="slide" id="slide-dal">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="neon-layer"><div class="plasma-el pl1"></div><div class="plasma-el pl2"></div><div class="neon-h nh1"></div><div class="neon-h nh2"></div></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-4"></div>
+  </div>
+
+  <div class="dal-main">
+    <div class="dal-left">
+      <div class="dal-photo-wrap">
+        <div class="dal-photo-inner">
+          <div class="dal-photo-shimmer"></div>
+          <div class="dal-star"></div>
+          <!-- PHOTO FAÇADE DAL → remplace dal-facade.jpg -->
+          <img src="images/dal-facade.jpg" alt="Façade DAL Éclairage">
+        </div>
+        <!-- coins -->
+        <div style="position:absolute;top:0;left:0;width:20px;height:20px;border-top:1px solid rgba(255,255,255,.7);border-left:1px solid rgba(255,255,255,.7);animation:cornerPulse 2.5s ease-in-out infinite;"></div>
+        <div style="position:absolute;top:0;right:0;width:20px;height:20px;border-top:1px solid rgba(255,255,255,.7);border-right:1px solid rgba(255,255,255,.7);animation:cornerPulse 2.5s ease-in-out infinite .6s;"></div>
+        <div style="position:absolute;bottom:0;left:0;width:20px;height:20px;border-bottom:1px solid rgba(255,255,255,.7);border-left:1px solid rgba(255,255,255,.7);animation:cornerPulse 2.5s ease-in-out infinite 1.2s;"></div>
+        <div style="position:absolute;bottom:0;right:0;width:20px;height:20px;border-bottom:1px solid rgba(255,255,255,.7);border-right:1px solid rgba(255,255,255,.7);animation:cornerPulse 2.5s ease-in-out infinite 1.8s;"></div>
+      </div>
+      <div class="dal-year">
+        <span class="dal-year-num">1946</span>
+        <span class="dal-year-lbl">Fondée sous le nom<br>Techno-Service</span>
+      </div>
+    </div>
+    <div class="dal-right">
+      <!-- Mots volants -->
+      <div class="word-fly-dal" style="bottom:15%;right:60px;animation-duration:5s;animation-delay:.3s;">lumière</div>
+      <div class="word-fly-dal" style="bottom:20%;right:80px;animation-duration:6s;animation-delay:2s;">conseil</div>
+      <div class="word-fly-dal" style="bottom:10%;right:40px;animation-duration:4.5s;animation-delay:4s;">design</div>
+      <!-- TEXTE ENTREPRISE -->
+      <p class="sec-tag-c">04 — L'entreprise</p>
+      <p class="ent-name">DAL Éclairage</p>
+      <p style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:24px;opacity:0;animation:fadeInRight .5s forwards 1s;">Carouge · Genève · Depuis 1946</p>
+      <div class="divider-c"></div>
+      <p class="ent-desc">Fondée en 1946 sous le nom Techno-Service, rachetée en 1977 par Monsieur Griot. Spécialisée en conseil et vente de luminaires haut de gamme.</p>
+      <!-- ÉQUIPE -->
+      <div class="team-item ti1"><p class="team-name">Hubert Darnet</p><p class="team-role">Gérant · mon tuteur</p></div>
+      <div class="team-item ti2"><p class="team-name">Lucie Benoit</p><p class="team-role">Responsable administrative · comptabilité & livraisons</p></div>
+      <div class="team-item ti3"><p class="team-name">Alain Bicand</p><p class="team-role">Responsable logistique · SAV & commandes</p></div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>DAL Éclairage · chargé</span></div>
+    <span class="bb-right">My Digital School</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 5 : MES MISSIONS
+     ============================================================ -->
+<div class="slide" id="slide-missions">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="wave-origin wo1"><div class="wave-ring wr-base wr1"></div><div class="wave-ring wr-base wr2"></div><div class="wave-ring wr-base wr3"></div></div>
+  <div class="wave-origin wo2"><div class="wave-ring wr-base wr4"></div><div class="wave-ring wr-base wr5"></div><div class="wave-ring wr-base wr6"></div></div>
+  <div class="wave-line wl1"></div><div class="wave-line wl2"></div><div class="wave-line wl3"></div><div class="wave-line wl4"></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+  <div class="pulse-anchor"><div class="pulse-dot-sm"></div><div class="pulse-ring-sm prs1"></div><div class="pulse-ring-sm prs2"></div></div>
+  <div class="osc-wrap">
+    <svg width="100%" height="60" viewBox="0 0 800 60" preserveAspectRatio="none">
+      <path d="M0,30 C80,30 120,30 200,30 C280,30 320,30 400,30 C480,30 520,30 600,30 C680,30 720,30 800,30" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="0.8">
+        <animate attributeName="d" dur="3s" repeatCount="indefinite" values="M0,30 C80,30 120,30 200,30 C280,30 320,30 400,30 C480,30 520,30 600,30 C680,30 720,30 800,30;M0,30 C80,8 120,52 200,30 C280,8 320,52 400,30 C480,8 520,52 600,30 C680,8 720,52 800,30;M0,30 C80,2 120,58 200,30 C280,2 320,58 400,30 C480,2 520,58 600,30 C680,2 720,58 800,30;M0,30 C80,15 120,45 200,30 C280,15 320,45 400,30 C480,15 520,45 600,30 C680,15 720,45 800,30;M0,30 C80,30 120,30 200,30 C280,30 320,30 400,30 C480,30 520,30 600,30 C680,30 720,30 800,30" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+      </path>
+    </svg>
+  </div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-5"></div>
+  </div>
+
+  <div class="missions-main">
+    <div class="missions-left">
+      <!-- TEXTE MISSIONS -->
+      <p class="sec-tag-c">05 — Mes missions</p>
+      <h2 class="big-title-c">Ce que<br>j'ai créé.</h2>
+      <div class="divider-c"></div>
+      <p class="blk-txt-c" style="opacity:0;animation:fadeInLeft .6s forwards 1.1s;">Dans le cadre de mon alternance, j'ai réalisé des contenus visuels — photos, vidéos, posts et stories Instagram — participé à des shootings et accompagné l'entreprise dans la valorisation de ses projets d'éclairage.</p>
+      <div class="mission-tags">
+        <span class="mtag">Instagram</span><span class="mtag">Vidéo</span><span class="mtag">Photo</span><span class="mtag">Stories</span><span class="mtag">Print</span>
+      </div>
+    </div>
+    <div class="missions-right">
+      <!-- LISTE MISSIONS -->
+      <div class="miss-item mc1"><span class="mc-num">01</span><div><p class="mc-title">Posts Instagram — Collections luminaires</p><p class="mc-sub">Direction artistique</p></div></div>
+      <div class="miss-item mc2"><span class="mc-num">02</span><div><p class="mc-title">Stories interactives — Engagement communauté</p><p class="mc-sub">Social media</p></div></div>
+      <div class="miss-item mc3"><span class="mc-num">03</span><div><p class="mc-title">Vidéo intervention — Marque June</p><p class="mc-sub">Motion · Voix off</p></div></div>
+      <div class="miss-item mc4"><span class="mc-num">04</span><div><p class="mc-title">Shooting photo — Boutique Buzzano</p><p class="mc-sub">Photographie produit</p></div></div>
+      <div class="miss-item mc5"><span class="mc-num">05</span><div><p class="mc-title">Carte de visite — DAL Éclairage Hitech</p><p class="mc-sub">Identité visuelle · Print</p></div></div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>Missions · chargées</span></div>
+    <span class="bb-right">My Digital School</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 6 : POSTS INSTAGRAM
+     ============================================================ -->
+<div class="slide" id="slide-posts">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div><div class="luciole l6"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+  <div class="pulse-anchor"><div class="pulse-dot-sm"></div><div class="pulse-ring-sm prs1"></div><div class="pulse-ring-sm prs2"></div></div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-6"></div>
+  </div>
+
+  <div class="posts-main">
+    <div class="posts-left">
+      <!-- TEXTE POSTS -->
+      <p class="sec-tag-c">06 — Posts Instagram</p>
+      <h2 class="big-title-c" style="font-size:28px;">Collections<br>luminaires.</h2>
+      <div class="divider-c"></div>
+      <div class="blk-c bc1"><p class="blk-lbl-c">Contexte</p><p class="blk-txt-c">Visuels Instagram pour valoriser les collections DAL Éclairage tout en respectant l'image haut de gamme de la marque.</p></div>
+      <div class="blk-c bc2"><p class="blk-lbl-c">Objectifs</p><p class="blk-txt-c">Mettre en valeur le design et les finitions. Créer des visuels cohérents avec l'identité visuelle.</p></div>
+      <div class="blk-c bc3"><p class="blk-lbl-c">Actions</p><p class="blk-txt-c">Composition, choix des fonds, intégration des produits et textes, cohérence graphique entre publications.</p></div>
+      <div class="blk-c bc4"><p class="blk-lbl-c">Résultats</p><p class="blk-txt-c">Présentation esthétique des collections, image professionnelle renforcée sur Instagram.</p></div>
+    </div>
+    <div class="posts-right">
+      <!-- SUSPENSIONS -->
+      <div class="cat-section-post csp1">
+        <p class="cat-label-post">Les suspensions</p>
+        <div class="prod-grid">
+          <!-- PHOTOS POSTS → remplace avec tes vraies images -->
+          <div class="prod-card pca"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-alish.jpg" alt="ALISH"></div></div>
+          <div class="prod-card pcb"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-sano.jpg" alt="SANO"></div></div>
+          <div class="prod-card pcc"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-solis.jpg" alt="SOLIS"></div></div>
+          <div class="prod-card pcd"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-aere.jpg" alt="AERE"></div></div>
+          <div class="prod-card pce"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-arietta.jpg" alt="ARIETTA"></div></div>
+          <div class="prod-card pcf"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-birba.jpg" alt="BIRBA"></div></div>
+          <div class="prod-card pcg"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-mor.jpg" alt="MOR"></div></div>
+          <div class="prod-card pch2"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-mor-2.jpg" alt="MOR 2"></div></div>
+        </div>
+      </div>
+      <!-- PLAFONIERS -->
+      <div class="cat-section-post csp2">
+        <p class="cat-label-post">Les plafoniers</p>
+        <div class="prod-grid">
+          <div class="prod-card pch"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-ebony.jpg" alt="EBONY"></div></div>
+          <div class="prod-card pci"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-rossini.jpg" alt="ROSSINI"></div></div>
+          <div class="prod-card pcl"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-plaf-3.jpg" alt="Plafonier 3"></div></div>
+          <div class="prod-card pcm"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-plaf-4.jpg" alt="Plafonier 4"></div></div>
+        </div>
+      </div>
+      <!-- APPLIQUES -->
+      <div class="cat-section-post csp3">
+        <p class="cat-label-post">Les appliques</p>
+        <div class="prod-grid">
+          <div class="prod-card pcj"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-box.jpg" alt="BOX"></div></div>
+          <div class="prod-card pck"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><div class="prod-img"><img src="images/post-box-sb.jpg" alt="BOX SB"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>Posts Instagram · chargés</span></div>
+    <span class="bb-right">My Digital School</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 7 : STORIES INSTAGRAM
+     ============================================================ -->
+<div class="slide" id="slide-stories">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div><div class="luciole l6"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+  <div class="pulse-anchor"><div class="pulse-dot-sm"></div><div class="pulse-ring-sm prs1"></div><div class="pulse-ring-sm prs2"></div></div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-7"></div>
+  </div>
+
+  <div class="stories-main">
+    <div class="stories-left">
+      <!-- TEXTE STORIES -->
+      <p class="sec-tag-c">07 — Stories Instagram</p>
+      <h2 class="big-title-c" style="font-size:28px;">Engager<br>la communauté.</h2>
+      <div class="divider-c"></div>
+      <div class="blk-c bc1"><p class="blk-lbl-c">Contexte</p><p class="blk-txt-c">Concevoir des stories engageantes afin de créer de l'interaction avec les abonnés et renforcer le lien entre la marque et sa communauté.</p></div>
+      <div class="blk-c bc2"><p class="blk-lbl-c">Objectifs</p><p class="blk-txt-c">Encourager l'interaction, mettre en avant l'expertise éclairage, créer un contenu dynamique adapté au format story.</p></div>
+      <div class="blk-c bc3"><p class="blk-lbl-c">Actions</p><p class="blk-txt-c">Visuels stories avec questions ouvertes, messages engageants, cohérence avec l'identité graphique de la marque.</p></div>
+      <div class="blk-c bc4"><p class="blk-lbl-c">Résultats</p><p class="blk-txt-c">Échanges favorisés avec les abonnés, proximité avec la marque renforcée, positionnement de conseil valorisé.</p></div>
+    </div>
+    <div class="stories-right">
+      <!-- STORIES SECTION 1 -->
+      <div class="cat-section-story css1">
+        <p class="cat-label-story">Stories interactives — questions & engagement</p>
+        <div class="stories-grid">
+          <!-- Scanner UNE SEULE FOIS -->
+          <div class="scan-beam-stories" style="top:0;"><div class="sbs-halo-t"></div><div class="sbs-line"></div><div class="sbs-halo-b"></div></div>
+          <!-- PHOTOS STORIES 1-4 → remplace story-1.jpg à story-4.jpg -->
+          <div class="story-card sc1"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/story-1.jpg" alt="Story 1"></div>
+          <div class="story-card sc2"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/story-2.jpg" alt="Story 2"></div>
+          <div class="story-card sc3"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/story-3.jpg" alt="Story 3"></div>
+          <div class="story-card sc4"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/story-4.jpg" alt="Story 4"></div>
+        </div>
+      </div>
+      <!-- STORIES SECTION 2 -->
+      <div class="cat-section-story css2">
+        <p class="cat-label-story">Stories interactives — ambiance & design</p>
+        <div class="stories-grid">
+          <!-- PHOTOS STORIES 5-8 → remplace story-5.jpg à story-8.jpg -->
+          <div class="story-card sc5"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/story-5.jpg" alt="Story 5"></div>
+          <div class="story-card sc6"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/story-6.jpg" alt="Story 6"></div>
+          <div class="story-card sc7"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/story-7.jpg" alt="Story 7"></div>
+          <div class="story-card sc8"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/story-8.jpg" alt="Story 8"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>Stories · chargées</span></div>
+    <span class="bb-right">My Digital School</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 8 : VIDÉO & SHOOTING
+     ============================================================ -->
+<div class="slide" id="slide-vshot">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div><div class="luciole l6"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+  <div class="pulse-anchor"><div class="pulse-dot-sm"></div><div class="pulse-ring-sm prs1"></div><div class="pulse-ring-sm prs2"></div></div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-8"></div>
+  </div>
+
+  <div class="vshot-main">
+    <div class="vshot-left">
+      <!-- TEXTE VIDÉO & SHOOTING -->
+      <p class="sec-tag-c">08 — Vidéo & Shooting</p>
+      <h2 class="big-title-c">Sur le<br>terrain.</h2>
+      <div class="divider-c"></div>
+      <div class="blk-c bc1"><p class="blk-lbl-c">Vidéo · June</p><p class="blk-txt-c">Intervention chez la marque June pour conseiller sur le changement de luminaires. Montage vidéo Instagram + voix off.</p></div>
+      <div class="blk-c bc2"><p class="blk-lbl-c">Objectif vidéo</p><p class="blk-txt-c">Mettre en avant le service de conseil et de déplacement de DAL Éclairage.</p></div>
+      <div class="blk-c bc3"><p class="blk-lbl-c">Shooting · Buzzano</p><p class="blk-txt-c">Shooting photo chez la boutique Buzzano pour illustrer l'impact de l'éclairage sur la mise en valeur des produits.</p></div>
+      <div class="blk-c bc4"><p class="blk-lbl-c">Résultats</p><p class="blk-txt-c">Services valorisés, proximité client renforcée, rôle de l'éclairage illustré.</p></div>
+    </div>
+    <div class="vshot-right">
+      <!-- JUNE VIDÉO -->
+      <div>
+        <div class="section-header sh1">
+          <span class="sh-num">08A</span><span class="sh-label">Vidéo intervention · June</span><div class="sh-line"></div>
+        </div>
+        <div class="media-grid">
+          <!-- VIDÉO JUNE → met ta vidéo dans le dossier images et appelle-la june-video.mp4 -->
+          <div class="m-card mv1 video-card"><div class="c-tl"></div><div class="c-br"></div>
+            <video src="images/june-video.mp4" controls style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:block;">
+              Votre navigateur ne supporte pas la vidéo.
+            </video>
+          </div>
+        </div>
+      </div>
+      <!-- BUZZANO PHOTOS -->
+      <div>
+        <div class="section-header sh2">
+          <span class="sh-num">08B</span><span class="sh-label">Shooting photo · Buzzano</span><div class="sh-line"></div>
+        </div>
+        <div class="media-grid">
+          <!-- PHOTOS BUZZANO → remplace buzzano-1.jpg à buzzano-5.jpg -->
+          <div class="m-card mv2"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/buzzano-1.jpg" alt="Buzzano 1"></div>
+          <div class="m-card mv3"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/buzzano-2.jpg" alt="Buzzano 2"></div>
+          <div class="m-card mv4"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/buzzano-3.jpg" alt="Buzzano 3"></div>
+          <div class="m-card mv5"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/buzzano-4.jpg" alt="Buzzano 4"></div>
+          <div class="m-card mv6"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/buzzano-5.jpg" alt="Buzzano 5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>Shooting · Vidéo · chargés</span></div>
+    <span class="bb-right">My Digital School</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 9 : CARTE DE VISITE
+     ============================================================ -->
+<div class="slide" id="slide-carte">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="halo-ring-cv hrc1"></div><div class="halo-ring-cv hrc2"></div>
+  <div class="conv-l cvl1"></div><div class="conv-l cvl2"></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-9"></div>
+  </div>
+
+  <div class="cv-main">
+    <div class="cv-left">
+      <p class="big-num">09</p>
+      <!-- TEXTE CARTE DE VISITE -->
+      <h2 class="big-title-c" style="font-size:38px;margin-bottom:6px;animation:fadeInLeft .7s forwards .5s,glitchA 9s ease-in-out infinite 4s,glitchColorA 9s ease-in-out infinite 4s;">Carte de<br>visite.</h2>
+      <p style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.2);margin-bottom:28px;opacity:0;animation:fadeInLeft .5s forwards .8s;">DAL Éclairage Hitech · Identité visuelle · Print</p>
+      <div class="divider-c"></div>
+      <div class="blocks-grid">
+        <div class="blk-c bc1"><p class="blk-lbl-c">Contexte</p><p class="blk-txt-c">Mon tuteur m'a confié la conception d'une carte de visite pour représenter l'entreprise lors de rendez-vous clients.</p></div>
+        <div class="blk-c bc2"><p class="blk-lbl-c">Objectifs</p><p class="blk-txt-c">Support clair, cohérent avec l'identité DAL. Intégration d'un QR code pour un accès rapide au site internet.</p></div>
+        <div class="blk-c bc3"><p class="blk-lbl-c">Actions réalisées</p><p class="blk-txt-c">Analyse de l'identité graphique, hiérarchie des infos, logo et couleurs, QR code, format imprimable.</p></div>
+        <div class="blk-c bc4"><p class="blk-lbl-c">Résultats</p><p class="blk-txt-c">Support professionnel cohérent avec la marque. Communication modernisée grâce au QR code.</p></div>
+        <div class="blk-c bc5 blk-full"><p class="blk-lbl-c">Note</p><p class="blk-txt-c accent">Tout le projet a été réalisé en tenant compte des besoins réels de l'entreprise et des contraintes d'utilisation sur le terrain.</p></div>
+      </div>
+    </div>
+    <div class="cv-right">
+      <div class="onde-glow"></div>
+      <div class="onde-light"><div class="onde-ring or1"></div><div class="onde-ring or2"></div><div class="onde-ring or3"></div></div>
+      <div class="cv-cards-row">
+        <!-- PHOTOS CARTES → remplace carte-recto.jpg et carte-verso.jpg -->
+        <div class="cv-card cvc1"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/carte-recto.jpg" alt="Recto"><div class="cv-label">Recto</div></div>
+        <div class="cv-card cvc2"><div class="c-tl"></div><div class="c-br"></div><div class="card-shimmer"></div><img src="images/carte-verso.jpg" alt="Verso"><div class="cv-label">Verso</div></div>
+      </div>
+      <div class="float-tag-cv">DAL Éclairage Hitech · 2025</div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>Carte de visite · DAL Hitech</span></div>
+    <span class="bb-right">My Digital School</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SLIDE 10 : COMPÉTENCES + CONTACT
+     ============================================================ -->
+<div class="slide" id="slide-last">
+  <div class="grid-bg"></div><div class="scanline"></div>
+  <div class="luciole l1"></div><div class="luciole l2"></div><div class="luciole l3"></div><div class="luciole l4"></div><div class="luciole l5"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div><div class="luciole l6"></div><div class="luciole l7"></div><div class="luciole l8"></div><div class="luciole l9"></div><div class="luciole l10"></div>
+
+  <div class="topbar">
+    <div class="bb-nav" id="nav-dots-10"></div>
+  </div>
+
+  <div class="last-main">
+    <!-- HARD SKILLS -->
+    <div class="last-col last-col-l">
+      <p class="col-tag-last">Hard skills</p>
+      <!-- TITRE HARD SKILLS -->
+      <h2 class="col-title-last">Ce que<br>je sais faire.</h2>
+      <div class="divider-col"></div>
+      <div class="bullet-list">
+        <!-- LISTE HARD SKILLS -->
+        <div class="bullet bl1"><div class="bullet-dot"></div><span class="bullet-text">Création de visuels & motion</span></div>
+        <div class="bullet bl2"><div class="bullet-dot"></div><span class="bullet-text">Stories Instagram interactives</span></div>
+        <div class="bullet bl3"><div class="bullet-dot"></div><span class="bullet-text">Montage vidéo & voix off</span></div>
+        <div class="bullet bl4"><div class="bullet-dot"></div><span class="bullet-text">Shooting photo produit & espace</span></div>
+        <div class="bullet bl5"><div class="bullet-dot"></div><span class="bullet-text">Identité visuelle & print</span></div>
+      </div>
+    </div>
+
+    <div class="last-sep"></div>
+
+    <!-- CONTACT CENTRAL -->
+    <div class="last-col col-contact-c">
+      <div class="word-fly-last wfl1">merci</div>
+      <div class="word-fly-last wfl2">nolwen</div>
+      <div class="word-fly-last wfl3">2025</div>
+      <div class="star-wrap-last">
+        <div class="star-dot-last"></div>
+        <div class="sr-h"></div><div class="sr-h2"></div><div class="sr-v"></div><div class="sr-v2"></div>
+      </div>
+      <!-- TEXTE CONTACT -->
+      <p class="merci-txt">Merci pour votre attention</p>
+      <h2 class="contact-title-last">Contactez<br>moi.</h2>
+      <div class="contact-divider-last"></div>
+      <div class="contact-item ci1">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg></div>
+        <!-- EMAIL -->
+        <span class="contact-val">Nolwen.goufan74500@gmail.com</span>
+      </div>
+      <div class="contact-item ci2">
+        <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.13 1.18 2 2 0 012.11.01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <!-- TÉLÉPHONE -->
+        <span class="contact-val">+33 06 86 95 41 73</span>
+      </div>
+    </div>
+
+    <div class="last-sep"></div>
+
+    <!-- SOFT SKILLS -->
+    <div class="last-col last-col-r">
+      <p class="col-tag-last">Soft skills</p>
+      <!-- TITRE SOFT SKILLS -->
+      <h2 class="col-title-last">Ce que je<br>démontre.</h2>
+      <div class="divider-col"></div>
+      <div class="bullet-list">
+        <!-- LISTE SOFT SKILLS -->
+        <div class="bullet bl6"><div class="bullet-dot"></div><span class="bullet-text">Autonomie & organisation</span></div>
+        <div class="bullet bl7"><div class="bullet-dot"></div><span class="bullet-text">Rigueur & respect des délais</span></div>
+        <div class="bullet bl8"><div class="bullet-dot"></div><span class="bullet-text">Adaptabilité client & équipe</span></div>
+        <div class="bullet bl9"><div class="bullet-dot"></div><span class="bullet-text">Sens des responsabilités</span></div>
+        <div class="bullet bl10"><div class="bullet-dot"></div><span class="bullet-text">Communication & collaboration</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottombar">
+    <span class="bb-left">Nolwen Goufan · 2025</span>
+    <div class="topbar-status"><div class="status-dot"></div><span>Compétences · Contact</span></div>
+    <span class="bb-right">My Digital School · 2025</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+const slides = [
+  'slide-intro','slide-identity','slide-parcours','slide-projet',
+  'slide-dal','slide-missions','slide-posts','slide-stories',
+  'slide-vshot','slide-carte','slide-last'
+];
+let current = 0;
+
+// Noms des slides pour la navigation
+const slideNames = ['','Identité','Parcours','Projet pro','DAL Éclairage','Mes missions','Posts Instagram','Stories','Shooting & Vidéo','Carte de visite','Compétences'];
+
+// Génère les points de nav sur toutes les slides
+function buildNav() {
+  for (let i = 1; i <= 10; i++) {
+    const container = document.getElementById('nav-dots-' + i);
+    if (!container) continue;
+    container.innerHTML = '';
+    slides.forEach((_, idx) => {
+      if (idx === 0) return; // skip intro
+      const wrap = document.createElement('div');
+      wrap.className = 'bb-dot-wrap' + (idx === current ? ' active-wrap' : '');
+      wrap.onclick = () => goTo(idx);
+
+      const d = document.createElement('div');
+      d.className = 'bb-dot' + (idx === current ? ' active' : '');
+
+      const lbl = document.createElement('span');
+      lbl.className = 'bb-dot-label';
+      lbl.textContent = slideNames[idx] || '';
+
+      wrap.appendChild(d);
+      wrap.appendChild(lbl);
+      container.appendChild(wrap);
+    });
+  }
+}
+
+function goTo(idx) {
+  document.getElementById(slides[current]).classList.remove('active');
+  current = idx;
+  document.getElementById(slides[current]).classList.add('active');
+  buildNav();
+  updateBtns();
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 0 || next >= slides.length) return;
+  goTo(next);
+}
+
+function updateBtns() {
+  document.getElementById('btn-prev').style.opacity = current === 0 ? '0.2' : '1';
+  document.getElementById('btn-next').style.opacity = current === slides.length - 1 ? '0.2' : '1';
+}
+
+// Clavier
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') navigate(1);
+  if (e.key === 'ArrowLeft') navigate(-1);
+});
+
+// Scanner intro
+const phases = {
+  activation: document.getElementById('phase-activation'),
+  scanner: document.getElementById('phase-scanner'),
+  success: document.getElementById('phase-success')
+};
+function showPhase(n) {
+  Object.values(phases).forEach(p => { if(p) p.classList.remove('active'); });
+  if (phases[n]) phases[n].classList.add('active');
+}
+const btnLaunch = document.getElementById('btnLaunch');
+if (btnLaunch) {
+  btnLaunch.addEventListener('click', () => {
+    showPhase('scanner');
+    const fill = document.getElementById('progFill');
+    const pct = document.getElementById('progPct');
+    let val = 0;
+    // 10000ms / 100 steps = 100ms par step → synchronisé avec le beam de 10s
+    const t = setInterval(() => {
+      val++;
+      if (fill) fill.style.width = val + '%';
+      if (pct) pct.textContent = val + '%';
+      if (val >= 100) {
+        clearInterval(t);
+        // Attendre que le beam soit bien en bas avant de valider
+        setTimeout(() => {
+          showPhase('success');
+          setTimeout(() => navigate(1), 3000);
+        }, 800);
+      }
+    }, 100);
+  });
+}
+
+buildNav();
+updateBtns();
+</script>
+</body>
+</html>
